@@ -54,12 +54,23 @@ public:
     const VoiceManager& getVoices() const { return voices; }
 
     // Controls
-    void setPlaying(bool p) { isPlaying = p; }
+    void setPlaying(bool p) {
+        isPlaying = p;
+        if (!p) {
+            voices.allNotesOff();  // Release all notes when stopping
+        }
+    }
     bool getPlaying() const { return isPlaying; }
+
+    // Panic - immediate silence (no release envelope)
+    void panic() {
+        isPlaying = false;
+        voices.killAll();
+    }
 
     void stepGrid() { grid.step(); }
     void randomizeGrid(float density = 0.3f) { grid.randomize(density); }
-    void clearGrid() { grid.clear(); }
+    void clearGrid() { grid.clear(); voices.allNotesOff(); }
     void loadPattern(const std::string& name) { grid.loadPattern(name); }
 
     // Parameters

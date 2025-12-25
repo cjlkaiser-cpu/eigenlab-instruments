@@ -29,6 +29,7 @@ private:
     // Transport controls
     juce::TextButton playButton{"Play"};
     juce::TextButton stopButton{"Stop"};
+    juce::TextButton panicButton{"Panic"};
     juce::TextButton clearButton{"Clear"};
     juce::TextButton randomButton{"Random"};
 

@@ -35,6 +35,7 @@ void HarmonicGrooveEngineEditor::setupControls() {
     // Transport buttons
     addAndMakeVisible(playButton);
     addAndMakeVisible(stopButton);
+    addAndMakeVisible(panicButton);
     addAndMakeVisible(clearButton);
     addAndMakeVisible(randomButton);
 
@@ -50,6 +51,13 @@ void HarmonicGrooveEngineEditor::setupControls() {
         stopButton.setEnabled(false);
     };
     stopButton.setEnabled(false);
+
+    panicButton.onClick = [this] {
+        processor.panic();
+        playButton.setEnabled(true);
+        stopButton.setEnabled(false);
+    };
+    panicButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xffcc3333));
 
     clearButton.onClick = [this] { processor.clearGrid(); };
     randomButton.onClick = [this] { processor.randomizeGrid(0.3f); };
@@ -174,7 +182,9 @@ void HarmonicGrooveEngineEditor::resized() {
     playButton.setBounds(transportRow.removeFromLeft(60));
     transportRow.removeFromLeft(5);
     stopButton.setBounds(transportRow.removeFromLeft(60));
-    transportRow.removeFromLeft(20);
+    transportRow.removeFromLeft(5);
+    panicButton.setBounds(transportRow.removeFromLeft(55));
+    transportRow.removeFromLeft(15);
     clearButton.setBounds(transportRow.removeFromLeft(60));
     transportRow.removeFromLeft(5);
     randomButton.setBounds(transportRow.removeFromLeft(70));

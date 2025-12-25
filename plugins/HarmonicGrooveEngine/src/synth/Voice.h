@@ -28,10 +28,16 @@ public:
         gain.setRampDurationSeconds(0.01);
     }
 
-    void noteOn(int midiNote, float velocity, const ZoneSynthPreset& preset) {
+    /**
+     * Start a note with automatic release after specified duration
+     * @param durationSamples How long until auto-release (0 = manual noteOff required)
+     */
+    void noteOn(int midiNote, float velocity, const ZoneSynthPreset& preset, int durationSamples = 0) {
         this->midiNote = midiNote;
         this->velocity = velocity;
         this->preset = preset;
+        this->samplesUntilRelease = durationSamples;
+        this->sampleCounter = 0;
 
         // Calculate frequency
         frequency = 440.0f * std::pow(2.0f, (midiNote - 69) / 12.0f);
@@ -76,6 +82,13 @@ public:
         }
     }
 
+    // Immediate silence (for panic)
+    void kill() {
+        active = false;
+        envelopeLevel = 0.0f;
+        envelopePhase = EnvelopePhase::Off;
+    }
+
     bool isActive() const { return active; }
     int getMidiNote() const { return midiNote; }
     float getPan() const { return pan; }
@@ -83,6 +96,14 @@ public:
 
     float process() {
         if (!active) return 0.0f;
+
+        // Auto-release after duration
+        if (samplesUntilRelease > 0 && envelopePhase != EnvelopePhase::Release) {
+            sampleCounter++;
+            if (sampleCounter >= samplesUntilRelease) {
+                noteOff();
+            }
+        }
 
         // Generate oscillator sample
         float sample = oscillator.processSample(0.0f);
@@ -155,6 +176,10 @@ private:
     EnvelopePhase envelopePhase = EnvelopePhase::Off;
     float envelopeLevel = 0.0f;
     bool active = false;
+
+    // Auto-release timing
+    int samplesUntilRelease = 0;
+    int sampleCounter = 0;
 };
 
 } // namespace hge

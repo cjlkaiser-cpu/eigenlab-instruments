@@ -25,9 +25,10 @@ public:
     }
 
     /**
-     * Trigger a note from a specific zone
+     * Trigger a note from a specific zone with automatic release
+     * @param durationSamples How long the note plays before auto-release
      */
-    void noteOn(int midiNote, float velocity, float pan, const Zone& zone) {
+    void noteOn(int midiNote, float velocity, float pan, const Zone& zone, int durationSamples) {
         // Find free voice or steal oldest
         Voice* voice = findFreeVoice();
         if (!voice) {
@@ -35,7 +36,7 @@ public:
         }
 
         if (voice) {
-            voice->noteOn(midiNote, velocity, zone.synth);
+            voice->noteOn(midiNote, velocity, zone.synth, durationSamples);
             voice->setPan(pan);
         }
     }
@@ -52,11 +53,20 @@ public:
     }
 
     /**
-     * Release all notes
+     * Release all notes (with envelope release)
      */
     void allNotesOff() {
         for (auto& voice : voices) {
             voice.noteOff();
+        }
+    }
+
+    /**
+     * Kill all notes immediately (no release, for panic)
+     */
+    void killAll() {
+        for (auto& voice : voices) {
+            voice.kill();
         }
     }
 

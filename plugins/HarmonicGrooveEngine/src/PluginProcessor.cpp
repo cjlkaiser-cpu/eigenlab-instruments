@@ -41,6 +41,15 @@ HarmonicGrooveEngineProcessor::HarmonicGrooveEngineProcessor()
         int rootNote = harmony.getRootNote();
         auto intervals = eigenlab::getModeIntervals(mode);
 
+        // Calculate note duration based on zone's subdivision
+        // subdivision 4 = quarter notes, 8 = eighths, 16 = sixteenths
+        // beatsPerNote = 4 / subdivision (in 4/4 time)
+        float beatsPerNote = 4.0f / static_cast<float>(zone.subdivision);
+        float bpm = clock.getBPM();
+        float secondsPerBeat = 60.0f / bpm;
+        float noteDurationSeconds = beatsPerNote * secondsPerBeat * 0.8f; // 80% of note length (legato)
+        int noteDurationSamples = static_cast<int>(noteDurationSeconds * currentSampleRate);
+
         // Collect notes from grid for this zone
         for (int y = zone.startRow; y <= zone.endRow; y++) {
             for (int x = 0; x < GRID_SIZE; x++) {
@@ -65,8 +74,8 @@ HarmonicGrooveEngineProcessor::HarmonicGrooveEngineProcessor()
                 // Pan from X position
                 float pan = (x / float(GRID_SIZE - 1)) * 2.0f - 1.0f;
 
-                // Trigger voice
-                voices.noteOn(midiNote, velocity, pan, zone);
+                // Trigger voice with auto-release
+                voices.noteOn(midiNote, velocity, pan, zone, noteDurationSamples);
             }
         }
     };
