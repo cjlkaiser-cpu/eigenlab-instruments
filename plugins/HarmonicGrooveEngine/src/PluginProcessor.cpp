@@ -12,6 +12,7 @@ HarmonicGrooveEngineProcessor::HarmonicGrooveEngineProcessor()
     : AudioProcessor(BusesProperties()
                      .withOutput("Output", juce::AudioChannelSet::stereo(), true)),
       parameters(*this, nullptr, "HGE_PARAMS", {
+          // Main controls
           std::make_unique<juce::AudioParameterFloat>("bpm", "BPM",
               juce::NormalisableRange<float>(40.0f, 200.0f, 0.1f), 120.0f),
           std::make_unique<juce::AudioParameterFloat>("swing", "Swing",
@@ -24,7 +25,19 @@ HarmonicGrooveEngineProcessor::HarmonicGrooveEngineProcessor()
           std::make_unique<juce::AudioParameterFloat>("gridSpeed", "Grid Speed",
               juce::NormalisableRange<float>(0.25f, 4.0f, 0.01f), 1.0f),
           std::make_unique<juce::AudioParameterFloat>("masterVol", "Master Volume",
-              juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f), 0.8f)
+              juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f), 0.8f),
+
+          // FX: Reverb (default off)
+          std::make_unique<juce::AudioParameterFloat>("reverbMix", "Reverb Mix",
+              juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f), 0.0f),
+          std::make_unique<juce::AudioParameterFloat>("reverbSize", "Reverb Size",
+              juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f), 0.5f),
+
+          // FX: Delay (default off)
+          std::make_unique<juce::AudioParameterFloat>("delayMix", "Delay Mix",
+              juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f), 0.0f),
+          std::make_unique<juce::AudioParameterFloat>("delayFeedback", "Delay Feedback",
+              juce::NormalisableRange<float>(0.0f, 0.9f, 0.01f), 0.4f)
       })
 {
     // Initialize grid with a starting pattern
@@ -95,6 +108,11 @@ void HarmonicGrooveEngineProcessor::prepareToPlay(double sampleRate, int samples
 
     voices.prepare(sampleRate, samplesPerBlock);
 
+    // Prepare FX
+    reverb.prepare(sampleRate, samplesPerBlock);
+    delay.prepare(sampleRate, samplesPerBlock);
+    masterBus.prepare(sampleRate, samplesPerBlock);
+
     // Calculate samples per grid step based on BPM
     float bpm = *parameters.getRawParameterValue("bpm");
     float gridSpeed = *parameters.getRawParameterValue("gridSpeed");
@@ -108,6 +126,7 @@ void HarmonicGrooveEngineProcessor::releaseResources() {
 void HarmonicGrooveEngineProcessor::processBlock(juce::AudioBuffer<float>& buffer,
                                                   juce::MidiBuffer& midiMessages) {
     juce::ScopedNoDenormals noDenormals;
+    juce::ignoreUnused(midiMessages);
 
     // Clear output
     buffer.clear();
@@ -120,10 +139,23 @@ void HarmonicGrooveEngineProcessor::processBlock(juce::AudioBuffer<float>& buffe
     float masterVol = *parameters.getRawParameterValue("masterVol");
     int rootNote = static_cast<int>(*parameters.getRawParameterValue("root"));
 
+    // FX parameters
+    float reverbMix = *parameters.getRawParameterValue("reverbMix");
+    float reverbSize = *parameters.getRawParameterValue("reverbSize");
+    float delayMix = *parameters.getRawParameterValue("delayMix");
+    float delayFeedback = *parameters.getRawParameterValue("delayFeedback");
+
     clock.setBPM(bpm);
     clock.setSwing(swing);
     harmony.getUserControl().tensionBias = tensionBias;
     harmony.setRootNote(rootNote);
+
+    // Update FX parameters
+    delay.setBPM(bpm);
+    delay.setFeedback(delayFeedback);
+    delay.setMix(delayMix);
+    reverb.setMix(reverbMix);
+    reverb.setRoomSize(reverbSize);
 
     samplesPerGridStep = static_cast<int>((60.0 / bpm) * currentSampleRate / gridSpeed);
 
@@ -133,6 +165,16 @@ void HarmonicGrooveEngineProcessor::processBlock(juce::AudioBuffer<float>& buffe
 
     // Process synth voices
     voices.process(buffer);
+
+    // Process FX chain: Delay -> Reverb -> MasterBus
+    // Only process if mix > 0 (double-check bypass)
+    if (delayMix > 0.001f) {
+        delay.process(buffer, 1.0f);
+    }
+    if (reverbMix > 0.001f) {
+        reverb.process(buffer, 1.0f);
+    }
+    // masterBus disabled by default
 
     // Apply master volume
     buffer.applyGain(masterVol);

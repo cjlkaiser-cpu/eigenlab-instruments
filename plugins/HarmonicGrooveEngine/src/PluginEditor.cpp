@@ -16,8 +16,8 @@ HarmonicGrooveEngineEditor::HarmonicGrooveEngineEditor(HarmonicGrooveEngineProce
 
     setupControls();
 
-    // Set size AFTER all components are created
-    setSize(900, 700);
+    // Set size AFTER all components are created (expanded for FX row)
+    setSize(950, 780);
 
     // Start UI update timer
     uiTimer.startTimerHz(10);
@@ -92,7 +92,13 @@ void HarmonicGrooveEngineEditor::setupControls() {
     setupSlider(volumeSlider, volumeLabel);
     setupSlider(gridSpeedSlider, speedLabel, "x");
 
-    // Parameter attachments
+    // FX sliders
+    setupSlider(reverbMixSlider, reverbMixLabel);
+    setupSlider(reverbSizeSlider, reverbSizeLabel);
+    setupSlider(delayMixSlider, delayMixLabel);
+    setupSlider(delayFeedbackSlider, delayFbLabel);
+
+    // Parameter attachments - Main
     auto& params = processor.getParameters();
     bpmAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
         params, "bpm", bpmSlider);
@@ -104,6 +110,16 @@ void HarmonicGrooveEngineEditor::setupControls() {
         params, "masterVol", volumeSlider);
     speedAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
         params, "gridSpeed", gridSpeedSlider);
+
+    // Parameter attachments - FX
+    reverbMixAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
+        params, "reverbMix", reverbMixSlider);
+    reverbSizeAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
+        params, "reverbSize", reverbSizeSlider);
+    delayMixAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
+        params, "delayMix", delayMixSlider);
+    delayFeedbackAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
+        params, "delayFeedback", delayFeedbackSlider);
 
     // Info labels
     addAndMakeVisible(modeLabel);
@@ -173,8 +189,8 @@ void HarmonicGrooveEngineEditor::resized() {
     tensionValueLabel.setBounds(row.removeFromLeft(100));
     populationLabel.setBounds(row);
 
-    // Bottom controls
-    auto controlsArea = bounds.removeFromBottom(180);
+    // Bottom controls (expanded for two rows of sliders)
+    auto controlsArea = bounds.removeFromBottom(260);
 
     // Transport row
     auto transportRow = controlsArea.removeFromTop(40);
@@ -202,18 +218,30 @@ void HarmonicGrooveEngineEditor::resized() {
     // Generation label
     generationLabel.setBounds(transportRow.removeFromRight(100));
 
-    // Sliders row
+    // Main sliders row
     controlsArea.removeFromTop(30);  // Space for labels
-    auto slidersRow = controlsArea.removeFromTop(100);
-    int sliderWidth = 80;
-    int spacing = 20;
-    int startX = (getWidth() - 5 * sliderWidth - 4 * spacing) / 2;
+    auto slidersRow = controlsArea.removeFromTop(90);
+    int sliderWidth = 70;
+    int spacing = 15;
+    int totalMainWidth = 5 * sliderWidth + 4 * spacing;
+    int startX = (getWidth() - totalMainWidth) / 2;
 
-    bpmSlider.setBounds(startX, slidersRow.getY(), sliderWidth, 80);
-    swingSlider.setBounds(startX + sliderWidth + spacing, slidersRow.getY(), sliderWidth, 80);
-    gridSpeedSlider.setBounds(startX + 2 * (sliderWidth + spacing), slidersRow.getY(), sliderWidth, 80);
-    tensionSlider.setBounds(startX + 3 * (sliderWidth + spacing), slidersRow.getY(), sliderWidth, 80);
-    volumeSlider.setBounds(startX + 4 * (sliderWidth + spacing), slidersRow.getY(), sliderWidth, 80);
+    bpmSlider.setBounds(startX, slidersRow.getY(), sliderWidth, 70);
+    swingSlider.setBounds(startX + sliderWidth + spacing, slidersRow.getY(), sliderWidth, 70);
+    gridSpeedSlider.setBounds(startX + 2 * (sliderWidth + spacing), slidersRow.getY(), sliderWidth, 70);
+    tensionSlider.setBounds(startX + 3 * (sliderWidth + spacing), slidersRow.getY(), sliderWidth, 70);
+    volumeSlider.setBounds(startX + 4 * (sliderWidth + spacing), slidersRow.getY(), sliderWidth, 70);
+
+    // FX sliders row
+    controlsArea.removeFromTop(25);  // Space for labels
+    auto fxRow = controlsArea.removeFromTop(90);
+    int totalFxWidth = 4 * sliderWidth + 3 * spacing;
+    int fxStartX = (getWidth() - totalFxWidth) / 2;
+
+    reverbMixSlider.setBounds(fxStartX, fxRow.getY(), sliderWidth, 70);
+    reverbSizeSlider.setBounds(fxStartX + sliderWidth + spacing, fxRow.getY(), sliderWidth, 70);
+    delayMixSlider.setBounds(fxStartX + 2 * (sliderWidth + spacing), fxRow.getY(), sliderWidth, 70);
+    delayFeedbackSlider.setBounds(fxStartX + 3 * (sliderWidth + spacing), fxRow.getY(), sliderWidth, 70);
 
     // Grid view (remaining space)
     bounds.reduce(20, 10);

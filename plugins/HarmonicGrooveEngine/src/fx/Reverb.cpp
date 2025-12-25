@@ -1,2 +1,3 @@
-// fx/Reverb.cpp - Placeholder for future reverb effect
-// Currently using built-in JUCE reverb via VoiceManager
+// fx/Reverb.cpp
+// Implementation is header-only in Reverb.h
+#include "Reverb.h"

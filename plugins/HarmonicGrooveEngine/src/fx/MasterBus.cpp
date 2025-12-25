@@ -1,1 +1,3 @@
-// fx/MasterBus.cpp - Placeholder for future master bus processing
+// fx/MasterBus.cpp
+// Implementation is header-only in MasterBus.h
+#include "MasterBus.h"

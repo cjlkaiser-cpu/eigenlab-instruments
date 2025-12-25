@@ -39,19 +39,31 @@ private:
     juce::TextButton gunButton{"Gun"};
     juce::TextButton rpentButton{"R-Pent"};
 
-    // Sliders
+    // Sliders - Main
     juce::Slider bpmSlider;
     juce::Slider swingSlider;
     juce::Slider tensionSlider;
     juce::Slider volumeSlider;
     juce::Slider gridSpeedSlider;
 
-    // Labels
+    // Sliders - FX
+    juce::Slider reverbMixSlider;
+    juce::Slider reverbSizeSlider;
+    juce::Slider delayMixSlider;
+    juce::Slider delayFeedbackSlider;
+
+    // Labels - Main
     juce::Label bpmLabel{"", "BPM"};
     juce::Label swingLabel{"", "Swing"};
     juce::Label tensionLabel{"", "Tension"};
     juce::Label volumeLabel{"", "Volume"};
     juce::Label speedLabel{"", "Speed"};
+
+    // Labels - FX
+    juce::Label reverbMixLabel{"", "Reverb"};
+    juce::Label reverbSizeLabel{"", "Size"};
+    juce::Label delayMixLabel{"", "Delay"};
+    juce::Label delayFbLabel{"", "Feedback"};
 
     // Harmony display
     juce::Label modeLabel{"", "Mode: Ionian"};
@@ -59,12 +71,18 @@ private:
     juce::Label populationLabel{"", "Pop: 0"};
     juce::Label generationLabel{"", "Gen: 0"};
 
-    // Parameter attachments
+    // Parameter attachments - Main
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> bpmAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> swingAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> tensionAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> volumeAttachment;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> speedAttachment;
+
+    // Parameter attachments - FX
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> reverbMixAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> reverbSizeAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> delayMixAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> delayFeedbackAttachment;
 
     // Timer for UI updates
     class UITimer : public juce::Timer {

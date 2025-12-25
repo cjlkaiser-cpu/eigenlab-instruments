@@ -9,6 +9,9 @@
 #include "groove/GrooveClock.h"
 #include "harmony/ModalMixer.h"
 #include "synth/VoiceManager.h"
+#include "fx/Reverb.h"
+#include "fx/Delay.h"
+#include "fx/MasterBus.h"
 
 namespace hge {
 
@@ -53,6 +56,11 @@ public:
     VoiceManager& getVoices() { return voices; }
     const VoiceManager& getVoices() const { return voices; }
 
+    // FX access
+    Reverb& getReverb() { return reverb; }
+    Delay& getDelay() { return delay; }
+    MasterBus& getMasterBus() { return masterBus; }
+
     // Controls
     void setPlaying(bool p) {
         isPlaying = p;
@@ -85,6 +93,11 @@ private:
     GrooveClock clock;
     ModalMixer harmony;
     VoiceManager voices;
+
+    // FX
+    Reverb reverb;
+    Delay delay;
+    MasterBus masterBus;
 
     // State
     bool isPlaying = false;
