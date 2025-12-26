@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EigenLab Instruments - Sintetizadores de Modelado Físico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .card {
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+        }
+        .card:hover .card-border {
+            opacity: 1;
+        }
+        .card-border {
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            padding: 2px;
+            background: var(--accent-gradient);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* Plugin-specific accent colors */
+        .card-resonant { --accent-gradient: linear-gradient(135deg, #a855f7, #7c3aed); --accent: #a855f7; }
+        .card-harmonic { --accent-gradient: linear-gradient(135deg, #a3e635, #22d3ee); --accent: #a3e635; }
+        .card-modal { --accent-gradient: linear-gradient(135deg, #fbbf24, #f59e0b); --accent: #f59e0b; }
+        .card-gravity { --accent-gradient: linear-gradient(135deg, #22d3ee, #06b6d4); --accent: #06b6d4; }
+        .card-membrane { --accent-gradient: linear-gradient(135deg, #fb923c, #f97316); --accent: #f97316; }
+        .card-fluid { --accent-gradient: linear-gradient(135deg, #60a5fa, #3b82f6); --accent: #3b82f6; }
+
+        .preview-canvas {
+            border-radius: 0.5rem;
+        }
+        .equation {
+            font-family: 'JetBrains Mono', monospace;
+            font-style: normal;
+        }
+        .category-tag {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .glow-text {
+            text-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+        }
+
+        /* Waveform background */
+        .wave-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+        }
+
+        .algo-desc {
+            font-size: 0.75rem;
+            line-height: 1.5;
+            color: #64748b;
+            border-left: 2px solid var(--accent);
+            padding-left: 8px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-100 min-h-screen relative">
+    <!-- Waveform Background -->
+    <svg class="wave-bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+        <path d="M0 400 Q300 300 600 400 Q900 500 1200 400" stroke="#a855f7" fill="none" stroke-width="2"/>
+        <path d="M0 350 Q300 450 600 350 Q900 250 1200 350" stroke="#06b6d4" fill="none" stroke-width="1.5"/>
+        <path d="M0 450 Q300 350 600 450 Q900 550 1200 450" stroke="#f59e0b" fill="none" stroke-width="1"/>
+    </svg>
+
+    <!-- Header -->
+    <header class="border-b border-gray-900 bg-black/80 backdrop-blur-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div>
+                    <nav class="text-xs text-gray-600 mb-1">
+                        <a href="../EigenLab/_portal/index.html" class="hover:text-purple-400 transition">EigenLab</a>
+                        <span class="mx-1">/</span>
+                        <span class="text-gray-500">Instruments</span>
+                    </nav>
+                    <h1 class="text-2xl font-light">
+                        <span class="text-purple-400 font-medium glow-text">EigenLab</span> Instruments
+                    </h1>
+                    <p class="text-gray-600 text-sm mono">Síntesis física nativa · C++/JUCE</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-purple-400 text-xl">◈</span>
+                    <span class="text-cyan-400 text-xl">◉</span>
+                    <span class="text-amber-400 text-xl">◎</span>
+                    <span class="text-blue-400 text-xl">≈</span>
+                    <a href="https://github.com/cjlkaiser-cpu/eigenlab-instruments" target="_blank" class="text-gray-500 hover:text-white transition ml-2">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12 relative z-10">
+        <!-- Hero -->
+        <section class="text-center mb-16">
+            <h2 class="text-4xl font-light mb-4">
+                Donde la <span class="text-purple-400 font-medium glow-text">física</span> se convierte en música
+            </h2>
+            <p class="text-gray-500 max-w-2xl mx-auto mb-6">
+                6 sintetizadores de modelado físico. Cada uno implementa un algoritmo diferente:
+                desde Karplus-Strong hasta Navier-Stokes. C++17/JUCE, VST3, AU y Standalone.
+            </p>
+            <div class="flex justify-center gap-4 text-xs text-gray-600 mb-6">
+                <span class="flex items-center gap-1"><span class="w-2 h-2 bg-emerald-500 rounded-full"></span> Producción</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 bg-orange-500 rounded-full"></span> WIP</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 bg-purple-500 rounded-full"></span> Alpha</span>
+            </div>
+            <a href="showcase.html" class="inline-block px-6 py-2 border border-purple-500/30 text-purple-400 rounded-lg hover:bg-purple-500/10 transition text-sm">
+                Ver Showcase Narrativo →
+            </a>
+        </section>
+
+        <!-- Grid de Plugins -->
+        <section class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+
+            <!-- ResonantGraphSynth -->
+            <div class="card card-resonant relative bg-gray-950 border border-gray-900 rounded-2xl overflow-hidden">
+                <div class="card-border"></div>
+                <div class="p-4">
+                    <canvas id="preview-resonant" class="preview-canvas w-full h-40 bg-black mb-4"></canvas>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="category-tag bg-purple-500/20 text-purple-400">Karplus-Strong</span>
+                        <span class="w-2 h-2 bg-purple-500 rounded-full" title="Alpha"></span>
+                    </div>
+                    <h3 class="text-lg font-medium mb-1">Resonant Graph Synth</h3>
+                    <p class="text-gray-500 text-sm mb-2">
+                        12 resonadores acoplados en un grafo neo-Riemanniano. Topologías musicales:
+                        Chromatic, Fifths, Tonnetz, Harmonic Series.
+                    </p>
+                    <div class="equation text-purple-400/70 text-sm mb-2">y[n] = (y[n-L] + y[n-L-1]) / 2 × g</div>
+                    <div class="algo-desc" style="--accent: #a855f7;">
+                        <strong>Algoritmo:</strong> En 1983, Karplus y Strong descubrieron que un delay con filtro
+                        paso-bajo en el feedback suena como una cuerda pulsada. La longitud del delay determina
+                        el pitch; el filtro simula la pérdida de energía en agudos.
+                    </div>
+                    <a href="plugins/ResonantGraphSynth/" class="block w-full text-center py-2 mt-4 bg-purple-500/10 text-purple-400 rounded-lg hover:bg-purple-500/20 transition text-sm font-medium">
+                        Explorar →
+                    </a>
+                </div>
+            </div>
+
+            <!-- HarmonicGrooveEngine -->
+            <div class="card card-harmonic relative bg-gray-950 border border-gray-900 rounded-2xl overflow-hidden">
+                <div class="card-border"></div>
+                <div class="p-4">
+                    <canvas id="preview-harmonic" class="preview-canvas w-full h-40 bg-black mb-4"></canvas>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="category-tag bg-lime-500/20 text-lime-400">Autómata Celular</span>
+                        <span class="w-2 h-2 bg-orange-500 rounded-full" title="WIP"></span>
+                    </div>
+                    <h3 class="text-lg font-medium mb-1">Harmonic Groove Engine</h3>
+                    <p class="text-gray-500 text-sm mb-2">
+                        El Juego de la Vida de Conway genera secuencias polirítmicas.
+                        3 zonas: Bass (1/4), Pad (1/8), Sparkle (1/16). Evolución armónica.
+                    </p>
+                    <div class="equation text-lime-400/70 text-sm mb-2">Cell(t+1) = f(Σ vecinos)</div>
+                    <div class="algo-desc" style="--accent: #a3e635;">
+                        <strong>Algoritmo:</strong> Un autómata celular es un grid donde cada célula
+                        evoluciona según reglas locales. Conway's Game of Life: una célula nace con 3 vecinos,
+                        sobrevive con 2-3, muere en otro caso. El caos emerge de reglas simples.
+                    </div>
+                    <a href="plugins/HarmonicGrooveEngine/" class="block w-full text-center py-2 mt-4 bg-lime-500/10 text-lime-400 rounded-lg hover:bg-lime-500/20 transition text-sm font-medium">
+                        Explorar →
+                    </a>
+                </div>
+            </div>
+
+            <!-- ModalPercussion -->
+            <div class="card card-modal relative bg-gray-950 border border-gray-900 rounded-2xl overflow-hidden">
+                <div class="card-border"></div>
+                <div class="p-4">
+                    <canvas id="preview-modal" class="preview-canvas w-full h-40 bg-black mb-4"></canvas>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="category-tag bg-amber-500/20 text-amber-400">Síntesis Modal</span>
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full" title="Producción"></span>
+                    </div>
+                    <h3 class="text-lg font-medium mb-1">Modal Percussion</h3>
+                    <p class="text-gray-500 text-sm mb-2">
+                        24 modos resonantes para percusión metálica. Campanas, gongs, marimbas.
+                        XY Strike Pad para posición de golpe. Patrones de Chladni.
+                    </p>
+                    <div class="equation text-amber-400/70 text-sm mb-2">y(t) = Σ Aₙ·sin(ωₙt)·e<sup>-dₙt</sup></div>
+                    <div class="algo-desc" style="--accent: #f59e0b;">
+                        <strong>Algoritmo:</strong> La síntesis modal descompone el sonido en modos resonantes
+                        independientes. Cada modo tiene frecuencia ωₙ, amplitud Aₙ y decay dₙ.
+                        Para metales, los modos son inarmónicos (fₙ ≠ n·f₁), creando el brillo característico.
+                    </div>
+                    <a href="plugins/ModalPercussion/" class="block w-full text-center py-2 mt-4 bg-amber-500/10 text-amber-400 rounded-lg hover:bg-amber-500/20 transition text-sm font-medium">
+                        Explorar →
+                    </a>
+                </div>
+            </div>
+
+            <!-- GravityWell -->
+            <div class="card card-gravity relative bg-gray-950 border border-gray-900 rounded-2xl overflow-hidden">
+                <div class="card-border"></div>
+                <div class="p-4">
+                    <canvas id="preview-gravity" class="preview-canvas w-full h-40 bg-black mb-4"></canvas>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="category-tag bg-cyan-500/20 text-cyan-400">RK4 + Karplus</span>
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full" title="Producción"></span>
+                    </div>
+                    <h3 class="text-lg font-medium mb-1">GravityWell</h3>
+                    <p class="text-gray-500 text-sm mb-2">
+                        8 partículas orbitan 7 atractores gravitacionales. La velocidad orbital
+                        modula Karplus-Strong. Visualización de órbitas con trails.
+                    </p>
+                    <div class="equation text-cyan-400/70 text-sm mb-2">F = Gm₁m₂/r² · r̂</div>
+                    <div class="algo-desc" style="--accent: #06b6d4;">
+                        <strong>Algoritmo:</strong> Runge-Kutta de 4º orden (RK4) integra las ecuaciones de movimiento
+                        con alta precisión. Calcula 4 derivadas por paso: k₁, k₂, k₃, k₄.
+                        El resultado es una órbita estable incluso con múltiples atractores.
+                    </div>
+                    <a href="plugins/GravityWell/" class="block w-full text-center py-2 mt-4 bg-cyan-500/10 text-cyan-400 rounded-lg hover:bg-cyan-500/20 transition text-sm font-medium">
+                        Explorar →
+                    </a>
+                </div>
+            </div>
+
+            <!-- MembraneSynth -->
+            <div class="card card-membrane relative bg-gray-950 border border-gray-900 rounded-2xl overflow-hidden">
+                <div class="card-border"></div>
+                <div class="p-4">
+                    <canvas id="preview-membrane" class="preview-canvas w-full h-40 bg-black mb-4"></canvas>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="category-tag bg-orange-500/20 text-orange-400">Física Bessel</span>
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full" title="Producción"></span>
+                    </div>
+                    <h3 class="text-lg font-medium mb-1">MembraneSynth</h3>
+                    <p class="text-gray-500 text-sm mb-2">
+                        Física de membranas circulares con funciones de Bessel.
+                        24 modos (4 azimutales × 6 radiales). Control de posición de golpe.
+                    </p>
+                    <div class="equation text-orange-400/70 text-sm mb-2">Jₘ(kₘₙr)·cos(mθ)·e<sup>-γt</sup></div>
+                    <div class="algo-desc" style="--accent: #f97316;">
+                        <strong>Algoritmo:</strong> Las funciones de Bessel Jₘ(x) describen los modos de vibración
+                        de una membrana circular. Los ceros kₘₙ determinan las frecuencias modales.
+                        Golpear en el centro excita solo modos radiales; golpear fuera excita modos azimutales.
+                    </div>
+                    <a href="plugins/MembraneSynth/" class="block w-full text-center py-2 mt-4 bg-orange-500/10 text-orange-400 rounded-lg hover:bg-orange-500/20 transition text-sm font-medium">
+                        Explorar →
+                    </a>
+                </div>
+            </div>
+
+            <!-- FluidHarmonicField -->
+            <div class="card card-fluid relative bg-gray-950 border border-gray-900 rounded-2xl overflow-hidden">
+                <div class="card-border"></div>
+                <div class="p-4">
+                    <canvas id="preview-fluid" class="preview-canvas w-full h-40 bg-black mb-4"></canvas>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="category-tag bg-blue-500/20 text-blue-400">Navier-Stokes</span>
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full" title="Producción"></span>
+                    </div>
+                    <h3 class="text-lg font-medium mb-1">FluidHarmonicField</h3>
+                    <p class="text-gray-500 text-sm mb-2">
+                        Simulación Navier-Stokes en grid 64×64. 64 granos de síntesis granular
+                        modulados por velocidad, presión y vorticidad del fluido.
+                    </p>
+                    <div class="equation text-blue-400/70 text-sm mb-2">∂v/∂t + (v·∇)v = -∇p + ν∇²v</div>
+                    <div class="algo-desc" style="--accent: #3b82f6;">
+                        <strong>Algoritmo:</strong> Navier-Stokes describe fluidos incompresibles. Tres pasos:
+                        advección (el fluido se mueve consigo mismo), difusión (viscosidad suaviza),
+                        proyección (elimina divergencia para conservar masa). El resultado: turbulencia → texturas sonoras.
+                    </div>
+                    <a href="plugins/FluidHarmonicField/" class="block w-full text-center py-2 mt-4 bg-blue-500/10 text-blue-400 rounded-lg hover:bg-blue-500/20 transition text-sm font-medium">
+                        Explorar →
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Stack Técnico -->
+        <section class="mb-16">
+            <h3 class="text-center text-gray-500 text-sm uppercase tracking-wider mb-6">Stack Técnico</h3>
+            <div class="flex flex-wrap justify-center gap-4 text-sm">
+                <span class="px-4 py-2 bg-gray-900 rounded-lg text-gray-400">C++17</span>
+                <span class="px-4 py-2 bg-gray-900 rounded-lg text-gray-400">JUCE 7.x</span>
+                <span class="px-4 py-2 bg-gray-900 rounded-lg text-gray-400">CMake</span>
+                <span class="px-4 py-2 bg-gray-900 rounded-lg text-gray-400">VST3</span>
+                <span class="px-4 py-2 bg-gray-900 rounded-lg text-gray-400">AU</span>
+                <span class="px-4 py-2 bg-gray-900 rounded-lg text-gray-400">Standalone</span>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="text-center text-gray-600 text-sm">
+            <p>Parte del ecosistema <a href="../EigenLab/_portal/index.html" class="text-purple-400 hover:underline">EigenLab</a></p>
+            <p class="mt-1 mono text-xs">Donde la física se convierte en música</p>
+        </section>
+    </main>
+
+    <footer class="border-t border-gray-900 mt-12 py-6 text-center text-gray-600 text-xs">
+        <p>EigenLab Instruments · 6 sintetizadores · Generado: 26 dic 2025</p>
+        <p class="mt-1"><a href="file:///Users/carlos/Desktop/string-synthesis-algorithms.html" class="text-purple-400 hover:underline">Ver documentación de algoritmos</a></p>
+    </footer>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════════
+        // CANVAS PREVIEWS - Animaciones para cada plugin
+        // ═══════════════════════════════════════════════════════════════
+
+        const previews = {
+            resonant: document.getElementById('preview-resonant'),
+            harmonic: document.getElementById('preview-harmonic'),
+            modal: document.getElementById('preview-modal'),
+            gravity: document.getElementById('preview-gravity'),
+            membrane: document.getElementById('preview-membrane'),
+            fluid: document.getElementById('preview-fluid')
+        };
+
+        // Initialize canvases con alta resolución
+        Object.values(previews).forEach(canvas => {
+            if (canvas) {
+                canvas.width = canvas.offsetWidth * 2;
+                canvas.height = canvas.offsetHeight * 2;
+            }
+        });
+
+        // ─────────────────────────────────────────────────────────────────
+        // 1. RESONANT GRAPH SYNTH - Grafo de nodos conectados
+        // ─────────────────────────────────────────────────────────────────
+        function drawResonantPreview() {
+            const canvas = previews.resonant;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now() / 1000;
+
+            ctx.fillStyle = '#030712';
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w / 2, cy = h / 2;
+            const nodes = [];
+            const nodeCount = 12;
+            const radius = Math.min(w, h) * 0.35;
+
+            // Generar posiciones de nodos en círculo
+            for (let i = 0; i < nodeCount; i++) {
+                const angle = (i / nodeCount) * Math.PI * 2 - Math.PI / 2;
+                nodes.push({
+                    x: cx + Math.cos(angle) * radius,
+                    y: cy + Math.sin(angle) * radius,
+                    energy: Math.sin(time * 2 + i * 0.5) * 0.5 + 0.5
+                });
+            }
+
+            // Dibujar conexiones (Tonnetz-like)
+            ctx.strokeStyle = 'rgba(168, 85, 247, 0.3)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < nodeCount; i++) {
+                // Conexión al siguiente
+                const next = (i + 1) % nodeCount;
+                ctx.beginPath();
+                ctx.moveTo(nodes[i].x, nodes[i].y);
+                ctx.lineTo(nodes[next].x, nodes[next].y);
+                ctx.stroke();
+
+                // Conexión quinta (7 semitonos)
+                const fifth = (i + 7) % nodeCount;
+                ctx.strokeStyle = 'rgba(168, 85, 247, 0.15)';
+                ctx.beginPath();
+                ctx.moveTo(nodes[i].x, nodes[i].y);
+                ctx.lineTo(nodes[fifth].x, nodes[fifth].y);
+                ctx.stroke();
+                ctx.strokeStyle = 'rgba(168, 85, 247, 0.3)';
+            }
+
+            // Dibujar nodos con energía
+            nodes.forEach((node, i) => {
+                const size = 8 + node.energy * 6;
+
+                // Glow
+                const gradient = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, size * 2);
+                gradient.addColorStop(0, `rgba(168, 85, 247, ${0.3 + node.energy * 0.4})`);
+                gradient.addColorStop(1, 'transparent');
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, size * 2, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Nodo
+                ctx.fillStyle = `rgba(168, 85, 247, ${0.5 + node.energy * 0.5})`;
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Onda viajera
+            const waveNode = Math.floor((time * 3) % nodeCount);
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(nodes[waveNode].x, nodes[waveNode].y, 4, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // 2. HARMONIC GROOVE ENGINE - Grid de autómata celular
+        // ─────────────────────────────────────────────────────────────────
+        const gridState = Array(8).fill(null).map(() => Array(8).fill(false));
+        // Inicializar con glider
+        gridState[1][2] = true; gridState[2][3] = true;
+        gridState[3][1] = true; gridState[3][2] = true; gridState[3][3] = true;
+
+        function stepGrid() {
+            const newGrid = Array(8).fill(null).map(() => Array(8).fill(false));
+            for (let y = 0; y < 8; y++) {
+                for (let x = 0; x < 8; x++) {
+                    let neighbors = 0;
+                    for (let dy = -1; dy <= 1; dy++) {
+                        for (let dx = -1; dx <= 1; dx++) {
+                            if (dx === 0 && dy === 0) continue;
+                            const ny = (y + dy + 8) % 8;
+                            const nx = (x + dx + 8) % 8;
+                            if (gridState[ny][nx]) neighbors++;
+                        }
+                    }
+                    if (gridState[y][x]) {
+                        newGrid[y][x] = neighbors === 2 || neighbors === 3;
+                    } else {
+                        newGrid[y][x] = neighbors === 3;
+                    }
+                }
+            }
+            for (let y = 0; y < 8; y++) {
+                for (let x = 0; x < 8; x++) {
+                    gridState[y][x] = newGrid[y][x];
+                }
+            }
+        }
+
+        let lastStep = 0;
+        function drawHarmonicPreview() {
+            const canvas = previews.harmonic;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now();
+
+            // Step cada 500ms
+            if (time - lastStep > 500) {
+                stepGrid();
+                lastStep = time;
+            }
+
+            ctx.fillStyle = '#030712';
+            ctx.fillRect(0, 0, w, h);
+
+            const cellSize = Math.min(w, h) / 10;
+            const offsetX = (w - cellSize * 8) / 2;
+            const offsetY = (h - cellSize * 8) / 2;
+
+            // Grid lines
+            ctx.strokeStyle = 'rgba(163, 230, 53, 0.1)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 8; i++) {
+                ctx.beginPath();
+                ctx.moveTo(offsetX + i * cellSize, offsetY);
+                ctx.lineTo(offsetX + i * cellSize, offsetY + 8 * cellSize);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(offsetX, offsetY + i * cellSize);
+                ctx.lineTo(offsetX + 8 * cellSize, offsetY + i * cellSize);
+                ctx.stroke();
+            }
+
+            // Células vivas
+            for (let y = 0; y < 8; y++) {
+                for (let x = 0; x < 8; x++) {
+                    if (gridState[y][x]) {
+                        // Color por zona (vertical)
+                        let color;
+                        if (y < 3) color = '#a855f7'; // Sparkle
+                        else if (y < 5) color = '#22c55e'; // Pad
+                        else color = '#3b82f6'; // Bass
+
+                        ctx.fillStyle = color;
+                        ctx.beginPath();
+                        ctx.roundRect(
+                            offsetX + x * cellSize + 2,
+                            offsetY + y * cellSize + 2,
+                            cellSize - 4,
+                            cellSize - 4,
+                            4
+                        );
+                        ctx.fill();
+                    }
+                }
+            }
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // 3. MODAL PERCUSSION - Anillos de Chladni vibrando
+        // ─────────────────────────────────────────────────────────────────
+        function drawModalPreview() {
+            const canvas = previews.modal;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now() / 1000;
+
+            ctx.fillStyle = '#030712';
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w / 2, cy = h / 2;
+            const maxR = Math.min(w, h) * 0.4;
+
+            // Anillos modales con vibración
+            const modes = [0.3, 0.5, 0.7, 0.85, 1.0];
+            modes.forEach((r, i) => {
+                const vibration = Math.sin(time * (3 + i) + i) * 0.1;
+                const radius = maxR * r * (1 + vibration);
+                const alpha = 0.3 + (1 - r) * 0.4;
+
+                ctx.strokeStyle = `rgba(245, 158, 11, ${alpha})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            // Líneas nodales radiales
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.2)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < 8; i++) {
+                const angle = (i / 8) * Math.PI * 2;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(cx + Math.cos(angle) * maxR, cy + Math.sin(angle) * maxR);
+                ctx.stroke();
+            }
+
+            // Centro brillante
+            const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, 30);
+            gradient.addColorStop(0, '#fbbf24');
+            gradient.addColorStop(0.5, 'rgba(245, 158, 11, 0.5)');
+            gradient.addColorStop(1, 'transparent');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 30, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Punto de impacto animado
+            const strikeAngle = time * 0.5;
+            const strikeR = maxR * 0.6;
+            const strikeX = cx + Math.cos(strikeAngle) * strikeR;
+            const strikeY = cy + Math.sin(strikeAngle) * strikeR;
+
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(strikeX, strikeY, 5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // 4. GRAVITY WELL - Partículas orbitando atractores
+        // ─────────────────────────────────────────────────────────────────
+        const particles = [];
+        const attractors = [{ x: 0.5, y: 0.5, mass: 1 }];
+
+        // Inicializar partículas
+        for (let i = 0; i < 6; i++) {
+            const angle = (i / 6) * Math.PI * 2;
+            const r = 0.3;
+            particles.push({
+                x: 0.5 + Math.cos(angle) * r,
+                y: 0.5 + Math.sin(angle) * r,
+                vx: Math.sin(angle) * 0.01,
+                vy: -Math.cos(angle) * 0.01,
+                trail: []
+            });
+        }
+
+        function drawGravityPreview() {
+            const canvas = previews.gravity;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+
+            ctx.fillStyle = '#030712';
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w / 2, cy = h / 2;
+
+            // Actualizar física
+            particles.forEach(p => {
+                // Guardar trail
+                p.trail.push({ x: p.x, y: p.y });
+                if (p.trail.length > 30) p.trail.shift();
+
+                // Gravedad hacia centro
+                const dx = 0.5 - p.x;
+                const dy = 0.5 - p.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                const force = 0.0001 / (dist * dist + 0.01);
+                p.vx += dx / dist * force;
+                p.vy += dy / dist * force;
+
+                // Mover
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Damping
+                p.vx *= 0.999;
+                p.vy *= 0.999;
+            });
+
+            // Órbitas de fondo
+            ctx.strokeStyle = 'rgba(6, 182, 212, 0.15)';
+            ctx.lineWidth = 1;
+            [0.2, 0.3, 0.4].forEach(r => {
+                ctx.beginPath();
+                ctx.ellipse(cx, cy, w * r, h * r * 0.6, 0.3, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            // Dibujar trails
+            particles.forEach(p => {
+                if (p.trail.length > 1) {
+                    ctx.strokeStyle = 'rgba(6, 182, 212, 0.3)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(p.trail[0].x * w, p.trail[0].y * h);
+                    p.trail.forEach(t => ctx.lineTo(t.x * w, t.y * h));
+                    ctx.stroke();
+                }
+            });
+
+            // Atractor central
+            const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, 25);
+            gradient.addColorStop(0, '#22d3ee');
+            gradient.addColorStop(0.5, 'rgba(6, 182, 212, 0.5)');
+            gradient.addColorStop(1, 'transparent');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 25, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Partículas
+            particles.forEach(p => {
+                ctx.fillStyle = '#fff';
+                ctx.beginPath();
+                ctx.arc(p.x * w, p.y * h, 5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // 5. MEMBRANE SYNTH - Modos de Bessel animados
+        // ─────────────────────────────────────────────────────────────────
+        function drawMembranePreview() {
+            const canvas = previews.membrane;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now() / 1000;
+
+            ctx.fillStyle = '#030712';
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w / 2, cy = h / 2;
+            const maxR = Math.min(w, h) * 0.4;
+
+            // Simular modos de Bessel con círculos concéntricos
+            const zeros = [2.40, 5.52, 8.65, 11.79]; // Zeros de J0
+
+            zeros.forEach((z, i) => {
+                const normalR = z / 12 * maxR;
+                const phase = time * (2 + i * 0.5);
+                const amp = Math.sin(phase) * 0.15;
+
+                // Membrana deformada
+                ctx.strokeStyle = `rgba(249, 115, 22, ${0.7 - i * 0.15})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                for (let a = 0; a < Math.PI * 2; a += 0.1) {
+                    const r = normalR * (1 + amp * Math.cos(a * 2));
+                    const x = cx + Math.cos(a) * r;
+                    const y = cy + Math.sin(a) * r;
+                    if (a === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.stroke();
+            });
+
+            // Superficie de membrana (gradiente)
+            const memGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR);
+            memGrad.addColorStop(0, 'rgba(251, 146, 60, 0.3)');
+            memGrad.addColorStop(1, 'rgba(249, 115, 22, 0.1)');
+            ctx.fillStyle = memGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, maxR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Centro
+            ctx.fillStyle = '#fdba74';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // 6. FLUID HARMONIC FIELD - Simulación de fluido simplificada
+        // ─────────────────────────────────────────────────────────────────
+        const fluidGrid = Array(16).fill(null).map(() =>
+            Array(16).fill(null).map(() => ({ vx: 0, vy: 0, density: 0 }))
+        );
+
+        // Añadir perturbación inicial
+        fluidGrid[8][4].density = 1;
+        fluidGrid[8][4].vx = 0.5;
+
+        function stepFluid() {
+            // Advección simplificada
+            const newGrid = Array(16).fill(null).map(() =>
+                Array(16).fill(null).map(() => ({ vx: 0, vy: 0, density: 0 }))
+            );
+
+            for (let y = 0; y < 16; y++) {
+                for (let x = 0; x < 16; x++) {
+                    const cell = fluidGrid[y][x];
+
+                    // Difusión
+                    newGrid[y][x].density = cell.density * 0.98;
+                    newGrid[y][x].vx = cell.vx * 0.95;
+                    newGrid[y][x].vy = cell.vy * 0.95;
+
+                    // Propagar a vecinos
+                    if (cell.density > 0.01) {
+                        const nx = Math.floor(x + cell.vx * 2);
+                        const ny = Math.floor(y + cell.vy * 2);
+                        if (nx >= 0 && nx < 16 && ny >= 0 && ny < 16) {
+                            newGrid[ny][nx].density += cell.density * 0.3;
+                            newGrid[ny][nx].vx += cell.vx * 0.5;
+                            newGrid[ny][nx].vy += cell.vy * 0.5;
+                        }
+                    }
+                }
+            }
+
+            // Copiar de vuelta
+            for (let y = 0; y < 16; y++) {
+                for (let x = 0; x < 16; x++) {
+                    fluidGrid[y][x] = newGrid[y][x];
+                }
+            }
+
+            // Añadir nueva perturbación periódicamente
+            if (Math.random() < 0.1) {
+                const sx = Math.floor(Math.random() * 4) + 2;
+                const sy = Math.floor(Math.random() * 16);
+                fluidGrid[sy][sx].density = 1;
+                fluidGrid[sy][sx].vx = 0.3 + Math.random() * 0.3;
+                fluidGrid[sy][sx].vy = (Math.random() - 0.5) * 0.2;
+            }
+        }
+
+        let lastFluidStep = 0;
+        function drawFluidPreview() {
+            const canvas = previews.fluid;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now();
+
+            if (time - lastFluidStep > 50) {
+                stepFluid();
+                lastFluidStep = time;
+            }
+
+            ctx.fillStyle = '#030712';
+            ctx.fillRect(0, 0, w, h);
+
+            const cellW = w / 16;
+            const cellH = h / 16;
+
+            // Dibujar densidad del fluido
+            for (let y = 0; y < 16; y++) {
+                for (let x = 0; x < 16; x++) {
+                    const cell = fluidGrid[y][x];
+                    if (cell.density > 0.01) {
+                        const alpha = Math.min(cell.density, 1);
+                        ctx.fillStyle = `rgba(59, 130, 246, ${alpha * 0.8})`;
+                        ctx.beginPath();
+                        ctx.arc(
+                            x * cellW + cellW / 2,
+                            y * cellH + cellH / 2,
+                            cellW * 0.4 * (0.5 + alpha * 0.5),
+                            0, Math.PI * 2
+                        );
+                        ctx.fill();
+
+                        // Vectores de velocidad
+                        if (cell.vx !== 0 || cell.vy !== 0) {
+                            ctx.strokeStyle = 'rgba(147, 197, 253, 0.5)';
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            const px = x * cellW + cellW / 2;
+                            const py = y * cellH + cellH / 2;
+                            ctx.moveTo(px, py);
+                            ctx.lineTo(px + cell.vx * 20, py + cell.vy * 20);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            // Partículas/granos
+            for (let i = 0; i < 8; i++) {
+                const gx = (time / 1000 * 0.5 + i * 0.12) % 1;
+                const gy = 0.3 + Math.sin(time / 500 + i) * 0.2;
+                ctx.fillStyle = '#93c5fd';
+                ctx.beginPath();
+                ctx.arc(gx * w, gy * h, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // ANIMATION LOOP
+        // ═══════════════════════════════════════════════════════════════
+        function animate() {
+            drawResonantPreview();
+            drawHarmonicPreview();
+            drawModalPreview();
+            drawGravityPreview();
+            drawMembranePreview();
+            drawFluidPreview();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

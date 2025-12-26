@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EigenLab Instruments - Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #030712;
+            --bg-section: #0a0a0f;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-dim: #475569;
+
+            --purple: #a855f7;
+            --lime: #a3e635;
+            --amber: #f59e0b;
+            --cyan: #06b6d4;
+            --orange: #f97316;
+            --blue: #3b82f6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           HERO SECTION
+           ═══════════════════════════════════════════════════════════════ */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--purple), var(--cyan), var(--amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .hero-tagline {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .hero-tagline .mono {
+            color: var(--purple);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            opacity: 0;
+            animation: fadeIn 1s ease 1.5s forwards, bounce 2s ease-in-out 2s infinite;
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            font-size: 1.5rem;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           PLUGIN SECTIONS
+           ═══════════════════════════════════════════════════════════════ */
+        .plugin-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plugin-section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .plugin-visual {
+            flex: 1;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .plugin-visual canvas {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .plugin-content {
+            flex: 1;
+            padding: 60px 80px;
+            max-width: 600px;
+        }
+
+        .plugin-number {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .plugin-name {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        .plugin-tagline {
+            font-size: 1.25rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .plugin-description {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .plugin-equation {
+            background: rgba(255,255,255,0.03);
+            border-left: 3px solid var(--accent);
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .plugin-equation .equation {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .plugin-equation .explanation {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .plugin-story {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        .plugin-story h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .plugin-story p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .plugin-cta {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 12px 32px;
+            background: var(--accent);
+            color: var(--bg-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .plugin-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(var(--accent-rgb), 0.3);
+        }
+
+        /* Section-specific colors */
+        .section-resonant { --accent: var(--purple); --accent-rgb: 168, 85, 247; }
+        .section-harmonic { --accent: var(--lime); --accent-rgb: 163, 230, 53; }
+        .section-modal { --accent: var(--amber); --accent-rgb: 245, 158, 11; }
+        .section-gravity { --accent: var(--cyan); --accent-rgb: 6, 182, 212; }
+        .section-membrane { --accent: var(--orange); --accent-rgb: 249, 115, 22; }
+        .section-fluid { --accent: var(--blue); --accent-rgb: 59, 130, 246; }
+
+        /* ═══════════════════════════════════════════════════════════════
+           FOOTER
+           ═══════════════════════════════════════════════════════════════ */
+        .footer {
+            padding: 80px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-title {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--purple);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           NAVIGATION DOT
+           ═══════════════════════════════════════════════════════════════ */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-dot:hover,
+        .nav-dot.active {
+            background: var(--purple);
+            transform: scale(1.3);
+        }
+
+        .nav-dot::after {
+            content: attr(data-label);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.7rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            color: var(--text-secondary);
+        }
+
+        .nav-dot:hover::after {
+            opacity: 1;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .plugin-section {
+                flex-direction: column !important;
+                min-height: auto;
+            }
+
+            .plugin-visual {
+                height: 50vh;
+                width: 100%;
+            }
+
+            .plugin-content {
+                padding: 40px 30px;
+                max-width: 100%;
+            }
+
+            .nav-dots {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Dots -->
+    <nav class="nav-dots">
+        <div class="nav-dot active" data-label="Inicio" onclick="scrollToSection(0)"></div>
+        <div class="nav-dot" data-label="Resonant Graph" onclick="scrollToSection(1)"></div>
+        <div class="nav-dot" data-label="Harmonic Groove" onclick="scrollToSection(2)"></div>
+        <div class="nav-dot" data-label="Modal Percussion" onclick="scrollToSection(3)"></div>
+        <div class="nav-dot" data-label="GravityWell" onclick="scrollToSection(4)"></div>
+        <div class="nav-dot" data-label="MembraneSynth" onclick="scrollToSection(5)"></div>
+        <div class="nav-dot" data-label="FluidHarmonic" onclick="scrollToSection(6)"></div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         HERO SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="hero" id="section-0">
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <div class="hero-content">
+            <h1 class="hero-title serif">
+                Donde la <span>física</span><br>se convierte en música
+            </h1>
+            <p class="hero-subtitle">
+                6 sintetizadores de modelado físico. Cada algoritmo, una ventana al universo.
+            </p>
+            <p class="hero-tagline">
+                <span class="mono">C++17</span> · <span class="mono">JUCE</span> · <span class="mono">VST3</span> · <span class="mono">AU</span>
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            Descubre
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         1. RESONANT GRAPH SYNTH
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="plugin-section section-resonant" id="section-1">
+        <div class="plugin-visual">
+            <canvas id="canvas-resonant"></canvas>
+        </div>
+        <div class="plugin-content">
+            <div class="plugin-number">01 / 06</div>
+            <h2 class="plugin-name serif">Resonant<br>Graph Synth</h2>
+            <p class="plugin-tagline">Cuerdas que resuenan en constelación</p>
+
+            <p class="plugin-description">
+                Doce resonadores Karplus-Strong acoplados en un grafo neo-Riemanniano.
+                Cuando pulsas una nota, la energía fluye a través de conexiones musicales:
+                quintas, terceras, el Tonnetz completo.
+            </p>
+
+            <div class="plugin-equation">
+                <div class="equation mono">y[n] = (y[n-L] + y[n-L-1]) / 2 × g</div>
+                <p class="explanation">
+                    Un delay line con filtro paso-bajo. La longitud <em>L</em> determina el pitch,
+                    el promedio simula la pérdida de energía en los agudos, <em>g</em> controla el decay.
+                </p>
+            </div>
+
+            <div class="plugin-story">
+                <h4>La historia detrás</h4>
+                <p>
+                    En 1983, Kevin Karplus y Alex Strong publicaron un paper que revolucionaría
+                    la síntesis de audio. Descubrieron que algo tan simple como un buffer circular
+                    con un filtro de promedio sonaba exactamente como una cuerda pulsada.
+                    Lo llamaron "plucked string synthesis".
+                </p>
+            </div>
+
+            <a href="plugins/ResonantGraphSynth/" class="plugin-cta">Explorar →</a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         2. HARMONIC GROOVE ENGINE
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="plugin-section section-harmonic" id="section-2">
+        <div class="plugin-visual">
+            <canvas id="canvas-harmonic"></canvas>
+        </div>
+        <div class="plugin-content">
+            <div class="plugin-number">02 / 06</div>
+            <h2 class="plugin-name serif">Harmonic<br>Groove Engine</h2>
+            <p class="plugin-tagline">Vida artificial que hace música</p>
+
+            <p class="plugin-description">
+                El Juego de la Vida de Conway genera patrones rítmicos.
+                Tres zonas del grid: Bass (graves lentos), Pad (acordes flotantes),
+                Sparkle (notas rápidas brillantes). El caos emerge de reglas simples.
+            </p>
+
+            <div class="plugin-equation">
+                <div class="equation mono">Cell(t+1) = f(Σ vecinos)</div>
+                <p class="explanation">
+                    Una célula nace si tiene exactamente 3 vecinos vivos.
+                    Sobrevive con 2 o 3. Muere en cualquier otro caso.
+                    De estas tres reglas emerge complejidad infinita.
+                </p>
+            </div>
+
+            <div class="plugin-story">
+                <h4>La historia detrás</h4>
+                <p>
+                    John Conway inventó el Game of Life en 1970. Es Turing-completo:
+                    puede computar cualquier cosa. Aquí lo usamos para generar ritmos
+                    que evolucionan orgánicamente, patrones que nunca escucharás dos veces igual.
+                </p>
+            </div>
+
+            <a href="plugins/HarmonicGrooveEngine/" class="plugin-cta">Explorar →</a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         3. MODAL PERCUSSION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="plugin-section section-modal" id="section-3">
+        <div class="plugin-visual">
+            <canvas id="canvas-modal"></canvas>
+        </div>
+        <div class="plugin-content">
+            <div class="plugin-number">03 / 06</div>
+            <h2 class="plugin-name serif">Modal<br>Percussion</h2>
+            <p class="plugin-tagline">El brillo del metal hecho ecuación</p>
+
+            <p class="plugin-description">
+                24 modos resonantes recrean el sonido de campanas, gongs y marimbas.
+                Cada modo vibra a su propia frecuencia, con su propia amplitud,
+                con su propio decay. El resultado: inarmónicos brillantes.
+            </p>
+
+            <div class="plugin-equation">
+                <div class="equation mono">y(t) = Σ Aₙ·sin(ωₙt)·e<sup>-dₙt</sup></div>
+                <p class="explanation">
+                    Suma de sinusoides amortiguadas. <em>Aₙ</em> es la amplitud inicial,
+                    <em>ωₙ</em> la frecuencia del modo, <em>dₙ</em> su tasa de decay.
+                    En metales, ωₙ no son múltiplos enteros: eso crea el brillo.
+                </p>
+            </div>
+
+            <div class="plugin-story">
+                <h4>La historia detrás</h4>
+                <p>
+                    Ernst Chladni en 1787 esparció arena sobre placas de metal vibrantes.
+                    La arena se acumuló en los nodos, revelando patrones geométricos:
+                    los modos de vibración. Hoy simulamos esos patrones digitalmente.
+                </p>
+            </div>
+
+            <a href="plugins/ModalPercussion/" class="plugin-cta">Explorar →</a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         4. GRAVITY WELL
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="plugin-section section-gravity" id="section-4">
+        <div class="plugin-visual">
+            <canvas id="canvas-gravity"></canvas>
+        </div>
+        <div class="plugin-content">
+            <div class="plugin-number">04 / 06</div>
+            <h2 class="plugin-name serif">Gravity<br>Well</h2>
+            <p class="plugin-tagline">Órbitas que cantan</p>
+
+            <p class="plugin-description">
+                Ocho partículas orbitan siete atractores gravitacionales.
+                Su velocidad orbital modula la síntesis Karplus-Strong:
+                más rápido = más agudo, más cerca = más brillante.
+            </p>
+
+            <div class="plugin-equation">
+                <div class="equation mono">F = Gm₁m₂/r² · r̂</div>
+                <p class="explanation">
+                    La ley de gravitación universal de Newton. Usamos integración RK4
+                    (Runge-Kutta de 4º orden) para simular las órbitas con precisión,
+                    incluso cuando hay múltiples atractores compitiendo.
+                </p>
+            </div>
+
+            <div class="plugin-story">
+                <h4>La historia detrás</h4>
+                <p>
+                    Kepler escuchaba la "música de las esferas" en las órbitas planetarias.
+                    Aquí la hacemos literal: las velocidades orbitales determinan frecuencias,
+                    las distancias determinan timbres. El cosmos como partitura.
+                </p>
+            </div>
+
+            <a href="plugins/GravityWell/" class="plugin-cta">Explorar →</a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         5. MEMBRANE SYNTH
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="plugin-section section-membrane" id="section-5">
+        <div class="plugin-visual">
+            <canvas id="canvas-membrane"></canvas>
+        </div>
+        <div class="plugin-content">
+            <div class="plugin-number">05 / 06</div>
+            <h2 class="plugin-name serif">Membrane<br>Synth</h2>
+            <p class="plugin-tagline">La física del parche vibrante</p>
+
+            <p class="plugin-description">
+                Una membrana circular vibra en 24 modos simultáneos.
+                Donde golpeas determina qué modos se excitan:
+                el centro activa radiales, los bordes activan azimutales.
+            </p>
+
+            <div class="plugin-equation">
+                <div class="equation mono">Jₘ(kₘₙr)·cos(mθ)·e<sup>-γt</sup></div>
+                <p class="explanation">
+                    Funciones de Bessel de primera especie. <em>Jₘ</em> describe cómo vibra
+                    radialmente, <em>cos(mθ)</em> el patrón angular. Los ceros de Bessel
+                    <em>kₘₙ</em> determinan las frecuencias de resonancia.
+                </p>
+            </div>
+
+            <div class="plugin-story">
+                <h4>La historia detrás</h4>
+                <p>
+                    Friedrich Bessel resolvió estas ecuaciones en 1824 estudiando
+                    la propagación del calor. Resultaron fundamentales para describir
+                    tambores, membranas, y cualquier sistema con simetría circular.
+                </p>
+            </div>
+
+            <a href="plugins/MembraneSynth/" class="plugin-cta">Explorar →</a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         6. FLUID HARMONIC FIELD
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="plugin-section section-fluid" id="section-6">
+        <div class="plugin-visual">
+            <canvas id="canvas-fluid"></canvas>
+        </div>
+        <div class="plugin-content">
+            <div class="plugin-number">06 / 06</div>
+            <h2 class="plugin-name serif">Fluid<br>Harmonic Field</h2>
+            <p class="plugin-tagline">Turbulencia que suena</p>
+
+            <p class="plugin-description">
+                Simulación Navier-Stokes de fluidos incompresibles.
+                64 granos de síntesis granular flotan en el campo:
+                la velocidad modula pitch, la presión modula amplitud,
+                la vorticidad modula detune.
+            </p>
+
+            <div class="plugin-equation">
+                <div class="equation mono">∂v/∂t + (v·∇)v = -∇p + ν∇²v</div>
+                <p class="explanation">
+                    La ecuación de Navier-Stokes. Advección (el fluido se transporta),
+                    presión (mantiene incompresibilidad), viscosidad (suaviza el movimiento).
+                    Un problema del milenio: nadie sabe si siempre tiene solución suave.
+                </p>
+            </div>
+
+            <div class="plugin-story">
+                <h4>La historia detrás</h4>
+                <p>
+                    Claude-Louis Navier y George Stokes formularon estas ecuaciones
+                    en el siglo XIX. Describen desde el agua en un vaso hasta
+                    las corrientes oceánicas. Aquí las convertimos en texturas sonoras.
+                </p>
+            </div>
+
+            <a href="plugins/FluidHarmonicField/" class="plugin-cta">Explorar →</a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         FOOTER
+         ═══════════════════════════════════════════════════════════════ -->
+    <footer class="footer">
+        <h3 class="footer-title serif">EigenLab Instruments</h3>
+        <p style="color: var(--text-secondary);">
+            Donde la física se convierte en música
+        </p>
+        <div class="footer-links">
+            <a href="index.html">Vista Grid</a>
+            <a href="https://github.com/cjlkaiser-cpu/eigenlab-instruments">GitHub</a>
+            <a href="../EigenLab/_portal/index.html">EigenLab Portal</a>
+            <a href="file:///Users/carlos/Desktop/string-synthesis-algorithms.html">Algoritmos</a>
+        </div>
+        <p style="color: var(--text-dim); margin-top: 2rem; font-size: 0.8rem;">
+            Generado: 26 dic 2025 · C++17 · JUCE 7.x
+        </p>
+    </footer>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════════
+        // NAVIGATION
+        // ═══════════════════════════════════════════════════════════════
+        const sections = document.querySelectorAll('[id^="section-"]');
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        function scrollToSection(index) {
+            sections[index].scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update active dot on scroll
+        window.addEventListener('scroll', () => {
+            let current = 0;
+            sections.forEach((section, index) => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= window.innerHeight / 2) {
+                    current = index;
+                }
+            });
+            navDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === current);
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════════
+        // HERO CANVAS - Partículas flotantes
+        // ═══════════════════════════════════════════════════════════════
+        const heroCanvas = document.getElementById('hero-canvas');
+        const heroCtx = heroCanvas.getContext('2d');
+
+        function resizeHero() {
+            heroCanvas.width = window.innerWidth * 2;
+            heroCanvas.height = window.innerHeight * 2;
+        }
+        resizeHero();
+        window.addEventListener('resize', resizeHero);
+
+        const heroParticles = [];
+        for (let i = 0; i < 100; i++) {
+            heroParticles.push({
+                x: Math.random(),
+                y: Math.random(),
+                size: Math.random() * 3 + 1,
+                speedX: (Math.random() - 0.5) * 0.0005,
+                speedY: (Math.random() - 0.5) * 0.0005,
+                hue: Math.random() * 60 + 250 // Purple to cyan range
+            });
+        }
+
+        function drawHero() {
+            const w = heroCanvas.width, h = heroCanvas.height;
+            heroCtx.fillStyle = '#030712';
+            heroCtx.fillRect(0, 0, w, h);
+
+            heroParticles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+                if (p.x < 0) p.x = 1;
+                if (p.x > 1) p.x = 0;
+                if (p.y < 0) p.y = 1;
+                if (p.y > 1) p.y = 0;
+
+                heroCtx.fillStyle = `hsla(${p.hue}, 70%, 60%, 0.6)`;
+                heroCtx.beginPath();
+                heroCtx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2);
+                heroCtx.fill();
+            });
+
+            // Conectar partículas cercanas
+            heroCtx.strokeStyle = 'rgba(168, 85, 247, 0.1)';
+            heroCtx.lineWidth = 1;
+            for (let i = 0; i < heroParticles.length; i++) {
+                for (let j = i + 1; j < heroParticles.length; j++) {
+                    const dx = heroParticles[i].x - heroParticles[j].x;
+                    const dy = heroParticles[i].y - heroParticles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 0.1) {
+                        heroCtx.beginPath();
+                        heroCtx.moveTo(heroParticles[i].x * w, heroParticles[i].y * h);
+                        heroCtx.lineTo(heroParticles[j].x * w, heroParticles[j].y * h);
+                        heroCtx.stroke();
+                    }
+                }
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // SECTION CANVASES
+        // ═══════════════════════════════════════════════════════════════
+
+        const canvases = {
+            resonant: document.getElementById('canvas-resonant'),
+            harmonic: document.getElementById('canvas-harmonic'),
+            modal: document.getElementById('canvas-modal'),
+            gravity: document.getElementById('canvas-gravity'),
+            membrane: document.getElementById('canvas-membrane'),
+            fluid: document.getElementById('canvas-fluid')
+        };
+
+        function resizeCanvases() {
+            Object.values(canvases).forEach(canvas => {
+                if (canvas) {
+                    canvas.width = canvas.parentElement.offsetWidth * 2;
+                    canvas.height = canvas.parentElement.offsetHeight * 2;
+                }
+            });
+        }
+        resizeCanvases();
+        window.addEventListener('resize', resizeCanvases);
+
+        // ─────────────────────────────────────────────────────────────────
+        // 1. RESONANT - Large graph network
+        // ─────────────────────────────────────────────────────────────────
+        function drawResonant() {
+            const canvas = canvases.resonant;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now() / 1000;
+
+            ctx.fillStyle = '#0a0a0f';
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w / 2, cy = h / 2;
+            const nodes = [];
+            const nodeCount = 12;
+            const radius = Math.min(w, h) * 0.35;
+
+            for (let i = 0; i < nodeCount; i++) {
+                const angle = (i / nodeCount) * Math.PI * 2 - Math.PI / 2;
+                const wobble = Math.sin(time * 2 + i * 0.8) * 10;
+                nodes.push({
+                    x: cx + Math.cos(angle) * (radius + wobble),
+                    y: cy + Math.sin(angle) * (radius + wobble),
+                    energy: Math.sin(time * 3 + i * 0.5) * 0.5 + 0.5
+                });
+            }
+
+            // Connections
+            ctx.lineWidth = 2;
+            for (let i = 0; i < nodeCount; i++) {
+                // Chromatic
+                const next = (i + 1) % nodeCount;
+                ctx.strokeStyle = 'rgba(168, 85, 247, 0.3)';
+                ctx.beginPath();
+                ctx.moveTo(nodes[i].x, nodes[i].y);
+                ctx.lineTo(nodes[next].x, nodes[next].y);
+                ctx.stroke();
+
+                // Fifth
+                const fifth = (i + 7) % nodeCount;
+                ctx.strokeStyle = 'rgba(168, 85, 247, 0.15)';
+                ctx.beginPath();
+                ctx.moveTo(nodes[i].x, nodes[i].y);
+                ctx.lineTo(nodes[fifth].x, nodes[fifth].y);
+                ctx.stroke();
+
+                // Major third
+                const third = (i + 4) % nodeCount;
+                ctx.strokeStyle = 'rgba(124, 58, 237, 0.1)';
+                ctx.beginPath();
+                ctx.moveTo(nodes[i].x, nodes[i].y);
+                ctx.lineTo(nodes[third].x, nodes[third].y);
+                ctx.stroke();
+            }
+
+            // Nodes
+            nodes.forEach((node, i) => {
+                const size = 15 + node.energy * 20;
+
+                // Outer glow
+                const gradient = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, size * 3);
+                gradient.addColorStop(0, `rgba(168, 85, 247, ${0.2 + node.energy * 0.3})`);
+                gradient.addColorStop(1, 'transparent');
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, size * 3, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Node
+                ctx.fillStyle = `rgba(168, 85, 247, ${0.5 + node.energy * 0.5})`;
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, size, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Note name
+                const notes = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+                ctx.fillStyle = '#fff';
+                ctx.font = '24px Inter';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(notes[i], node.x, node.y);
+            });
+
+            // Travelling wave
+            const wavePos = (time * 2) % nodeCount;
+            const waveIdx = Math.floor(wavePos);
+            const waveFrac = wavePos - waveIdx;
+            const n1 = nodes[waveIdx];
+            const n2 = nodes[(waveIdx + 1) % nodeCount];
+            const waveX = n1.x + (n2.x - n1.x) * waveFrac;
+            const waveY = n1.y + (n2.y - n1.y) * waveFrac;
+
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(waveX, waveY, 8, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // 2. HARMONIC - Large Game of Life
+        // ─────────────────────────────────────────────────────────────────
+        const harmonicGrid = Array(16).fill(null).map(() => Array(16).fill(false));
+        // R-pentomino (chaotic)
+        harmonicGrid[7][8] = true; harmonicGrid[7][9] = true;
+        harmonicGrid[8][7] = true; harmonicGrid[8][8] = true;
+        harmonicGrid[9][8] = true;
+
+        function stepHarmonicGrid() {
+            const newGrid = Array(16).fill(null).map(() => Array(16).fill(false));
+            for (let y = 0; y < 16; y++) {
+                for (let x = 0; x < 16; x++) {
+                    let neighbors = 0;
+                    for (let dy = -1; dy <= 1; dy++) {
+                        for (let dx = -1; dx <= 1; dx++) {
+                            if (dx === 0 && dy === 0) continue;
+                            const ny = (y + dy + 16) % 16;
+                            const nx = (x + dx + 16) % 16;
+                            if (harmonicGrid[ny][nx]) neighbors++;
+                        }
+                    }
+                    if (harmonicGrid[y][x]) {
+                        newGrid[y][x] = neighbors === 2 || neighbors === 3;
+                    } else {
+                        newGrid[y][x] = neighbors === 3;
+                    }
+                }
+            }
+            for (let y = 0; y < 16; y++) {
+                for (let x = 0; x < 16; x++) {
+                    harmonicGrid[y][x] = newGrid[y][x];
+                }
+            }
+        }
+
+        let lastHarmonicStep = 0;
+        function drawHarmonic() {
+            const canvas = canvases.harmonic;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now();
+
+            if (time - lastHarmonicStep > 300) {
+                stepHarmonicGrid();
+                lastHarmonicStep = time;
+
+                // Respawn if empty
+                let alive = 0;
+                harmonicGrid.forEach(row => row.forEach(cell => { if (cell) alive++; }));
+                if (alive < 5) {
+                    harmonicGrid[7][8] = true; harmonicGrid[7][9] = true;
+                    harmonicGrid[8][7] = true; harmonicGrid[8][8] = true;
+                    harmonicGrid[9][8] = true;
+                }
+            }
+
+            ctx.fillStyle = '#0a0a0f';
+            ctx.fillRect(0, 0, w, h);
+
+            const cellSize = Math.min(w, h) / 20;
+            const offsetX = (w - cellSize * 16) / 2;
+            const offsetY = (h - cellSize * 16) / 2;
+
+            // Grid
+            ctx.strokeStyle = 'rgba(163, 230, 53, 0.1)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 16; i++) {
+                ctx.beginPath();
+                ctx.moveTo(offsetX + i * cellSize, offsetY);
+                ctx.lineTo(offsetX + i * cellSize, offsetY + 16 * cellSize);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(offsetX, offsetY + i * cellSize);
+                ctx.lineTo(offsetX + 16 * cellSize, offsetY + i * cellSize);
+                ctx.stroke();
+            }
+
+            // Zone labels
+            ctx.font = '20px Inter';
+            ctx.fillStyle = 'rgba(168, 85, 247, 0.5)';
+            ctx.fillText('SPARKLE', offsetX - 100, offsetY + cellSize * 3);
+            ctx.fillStyle = 'rgba(34, 197, 94, 0.5)';
+            ctx.fillText('PAD', offsetX - 100, offsetY + cellSize * 8);
+            ctx.fillStyle = 'rgba(59, 130, 246, 0.5)';
+            ctx.fillText('BASS', offsetX - 100, offsetY + cellSize * 13);
+
+            // Cells
+            for (let y = 0; y < 16; y++) {
+                for (let x = 0; x < 16; x++) {
+                    if (harmonicGrid[y][x]) {
+                        let color;
+                        if (y < 5) color = '#a855f7';
+                        else if (y < 11) color = '#22c55e';
+                        else color = '#3b82f6';
+
+                        // Glow
+                        const gradient = ctx.createRadialGradient(
+                            offsetX + x * cellSize + cellSize / 2,
+                            offsetY + y * cellSize + cellSize / 2,
+                            0,
+                            offsetX + x * cellSize + cellSize / 2,
+                            offsetY + y * cellSize + cellSize / 2,
+                            cellSize
+                        );
+                        gradient.addColorStop(0, color);
+                        gradient.addColorStop(1, 'transparent');
+                        ctx.fillStyle = gradient;
+                        ctx.fillRect(
+                            offsetX + x * cellSize - cellSize / 2,
+                            offsetY + y * cellSize - cellSize / 2,
+                            cellSize * 2,
+                            cellSize * 2
+                        );
+
+                        // Cell
+                        ctx.fillStyle = color;
+                        ctx.beginPath();
+                        ctx.roundRect(
+                            offsetX + x * cellSize + 4,
+                            offsetY + y * cellSize + 4,
+                            cellSize - 8,
+                            cellSize - 8,
+                            8
+                        );
+                        ctx.fill();
+                    }
+                }
+            }
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // 3. MODAL - Chladni patterns
+        // ─────────────────────────────────────────────────────────────────
+        function drawModal() {
+            const canvas = canvases.modal;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now() / 1000;
+
+            ctx.fillStyle = '#0a0a0f';
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w / 2, cy = h / 2;
+            const maxR = Math.min(w, h) * 0.4;
+
+            // Chladni pattern simulation
+            const resolution = 100;
+            for (let i = 0; i < resolution; i++) {
+                for (let j = 0; j < resolution; j++) {
+                    const x = (i / resolution - 0.5) * 2;
+                    const y = (j / resolution - 0.5) * 2;
+                    const r = Math.sqrt(x * x + y * y);
+                    if (r > 1) continue;
+
+                    // Mode (3,2)
+                    const m = 3, n = 2;
+                    const theta = Math.atan2(y, x);
+                    const pattern = Math.cos(m * theta) * Math.cos(n * Math.PI * r);
+                    const vibration = Math.sin(time * 4) * 0.5 + 0.5;
+                    const value = Math.abs(pattern) * vibration;
+
+                    if (value > 0.7) {
+                        const px = cx + x * maxR;
+                        const py = cy + y * maxR;
+                        ctx.fillStyle = `rgba(245, 158, 11, ${value * 0.8})`;
+                        ctx.beginPath();
+                        ctx.arc(px, py, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            }
+
+            // Rings
+            const zeros = [2.40, 5.52, 8.65, 11.79];
+            zeros.forEach((z, i) => {
+                const r = (z / 12) * maxR;
+                const vibration = Math.sin(time * (3 + i)) * 0.1;
+                ctx.strokeStyle = `rgba(245, 158, 11, ${0.5 - i * 0.1})`;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(cx, cy, r * (1 + vibration), 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            // Radial lines
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.2)';
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 6; i++) {
+                const angle = (i / 6) * Math.PI * 2;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(cx + Math.cos(angle) * maxR, cy + Math.sin(angle) * maxR);
+                ctx.stroke();
+            }
+
+            // Center glow
+            const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, 60);
+            gradient.addColorStop(0, '#fbbf24');
+            gradient.addColorStop(0.5, 'rgba(245, 158, 11, 0.3)');
+            gradient.addColorStop(1, 'transparent');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 60, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // 4. GRAVITY - Orbital system
+        // ─────────────────────────────────────────────────────────────────
+        const gravityParticles = [];
+        const gravityAttractors = [
+            { x: 0.5, y: 0.5, mass: 2 },
+            { x: 0.3, y: 0.3, mass: 0.5 },
+            { x: 0.7, y: 0.7, mass: 0.5 }
+        ];
+
+        for (let i = 0; i < 12; i++) {
+            const angle = (i / 12) * Math.PI * 2;
+            const r = 0.2 + Math.random() * 0.15;
+            gravityParticles.push({
+                x: 0.5 + Math.cos(angle) * r,
+                y: 0.5 + Math.sin(angle) * r,
+                vx: Math.sin(angle) * 0.008,
+                vy: -Math.cos(angle) * 0.008,
+                trail: [],
+                hue: 180 + Math.random() * 40
+            });
+        }
+
+        function drawGravity() {
+            const canvas = canvases.gravity;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+
+            ctx.fillStyle = '#0a0a0f';
+            ctx.fillRect(0, 0, w, h);
+
+            // Update physics
+            gravityParticles.forEach(p => {
+                p.trail.push({ x: p.x, y: p.y });
+                if (p.trail.length > 50) p.trail.shift();
+
+                // Gravity from all attractors
+                gravityAttractors.forEach(a => {
+                    const dx = a.x - p.x;
+                    const dy = a.y - p.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const force = 0.00005 * a.mass / (dist * dist + 0.001);
+                    p.vx += (dx / dist) * force;
+                    p.vy += (dy / dist) * force;
+                });
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Bounds
+                if (p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const r = 0.2 + Math.random() * 0.1;
+                    p.x = 0.5 + Math.cos(angle) * r;
+                    p.y = 0.5 + Math.sin(angle) * r;
+                    p.vx = Math.sin(angle) * 0.008;
+                    p.vy = -Math.cos(angle) * 0.008;
+                    p.trail = [];
+                }
+            });
+
+            // Draw orbital paths (background)
+            ctx.strokeStyle = 'rgba(6, 182, 212, 0.1)';
+            ctx.lineWidth = 1;
+            for (let r = 0.1; r < 0.5; r += 0.08) {
+                ctx.beginPath();
+                ctx.arc(w * 0.5, h * 0.5, Math.min(w, h) * r, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Draw trails
+            gravityParticles.forEach(p => {
+                if (p.trail.length > 1) {
+                    ctx.strokeStyle = `hsla(${p.hue}, 80%, 60%, 0.4)`;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(p.trail[0].x * w, p.trail[0].y * h);
+                    p.trail.forEach(t => ctx.lineTo(t.x * w, t.y * h));
+                    ctx.stroke();
+                }
+            });
+
+            // Draw attractors
+            gravityAttractors.forEach(a => {
+                const gradient = ctx.createRadialGradient(a.x * w, a.y * h, 0, a.x * w, a.y * h, 40 * a.mass);
+                gradient.addColorStop(0, '#22d3ee');
+                gradient.addColorStop(0.5, 'rgba(6, 182, 212, 0.3)');
+                gradient.addColorStop(1, 'transparent');
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(a.x * w, a.y * h, 40 * a.mass, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#06b6d4';
+                ctx.beginPath();
+                ctx.arc(a.x * w, a.y * h, 15 * a.mass, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Draw particles
+            gravityParticles.forEach(p => {
+                ctx.fillStyle = '#fff';
+                ctx.beginPath();
+                ctx.arc(p.x * w, p.y * h, 6, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // 5. MEMBRANE - Bessel modes
+        // ─────────────────────────────────────────────────────────────────
+        function drawMembrane() {
+            const canvas = canvases.membrane;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now() / 1000;
+
+            ctx.fillStyle = '#0a0a0f';
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w / 2, cy = h / 2;
+            const maxR = Math.min(w, h) * 0.4;
+
+            // Draw membrane surface with displacement
+            const resolution = 80;
+            for (let i = 0; i <= resolution; i++) {
+                for (let j = 0; j <= resolution; j++) {
+                    const x = (i / resolution - 0.5) * 2;
+                    const y = (j / resolution - 0.5) * 2;
+                    const r = Math.sqrt(x * x + y * y);
+                    if (r > 1) continue;
+
+                    const theta = Math.atan2(y, x);
+
+                    // Sum of Bessel-like modes
+                    let displacement = 0;
+                    displacement += Math.cos(2.4 * r * Math.PI) * Math.sin(time * 5) * 0.3;
+                    displacement += Math.cos(5.5 * r * Math.PI) * Math.cos(2 * theta) * Math.sin(time * 7) * 0.2;
+                    displacement += Math.cos(8.6 * r * Math.PI) * Math.cos(3 * theta) * Math.sin(time * 9) * 0.1;
+
+                    const brightness = 0.3 + displacement * 0.5 + 0.2;
+                    const px = cx + x * maxR;
+                    const py = cy + y * maxR;
+
+                    ctx.fillStyle = `rgba(249, 115, 22, ${brightness})`;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // Edge ring
+            ctx.strokeStyle = '#f97316';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(cx, cy, maxR, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Nodal circles
+            const zeros = [0.38, 0.61, 0.78, 0.91];
+            zeros.forEach((z, i) => {
+                ctx.strokeStyle = `rgba(253, 186, 116, ${0.3 - i * 0.05})`;
+                ctx.lineWidth = 2;
+                ctx.setLineDash([10, 10]);
+                ctx.beginPath();
+                ctx.arc(cx, cy, z * maxR, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            });
+
+            // Strike position indicator
+            const strikeAngle = time * 0.3;
+            const strikeR = 0.6 * maxR;
+            const strikeX = cx + Math.cos(strikeAngle) * strikeR;
+            const strikeY = cy + Math.sin(strikeAngle) * strikeR;
+
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(strikeX, strikeY, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.font = '16px Inter';
+            ctx.fillStyle = 'rgba(255,255,255,0.5)';
+            ctx.fillText('strike', strikeX + 15, strikeY + 5);
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // 6. FLUID - Navier-Stokes
+        // ─────────────────────────────────────────────────────────────────
+        const fluidSize = 32;
+        const fluidVx = Array(fluidSize).fill(null).map(() => Array(fluidSize).fill(0));
+        const fluidVy = Array(fluidSize).fill(null).map(() => Array(fluidSize).fill(0));
+        const fluidDensity = Array(fluidSize).fill(null).map(() => Array(fluidSize).fill(0));
+
+        function addFluidSource() {
+            const sx = 4;
+            const sy = Math.floor(fluidSize / 2) + Math.floor(Math.random() * 6 - 3);
+            fluidDensity[sy][sx] += 1;
+            fluidVx[sy][sx] += 0.5;
+            fluidVy[sy][sx] += (Math.random() - 0.5) * 0.2;
+        }
+
+        function stepFluid() {
+            // Simplified advection
+            const newDensity = Array(fluidSize).fill(null).map(() => Array(fluidSize).fill(0));
+            const newVx = Array(fluidSize).fill(null).map(() => Array(fluidSize).fill(0));
+            const newVy = Array(fluidSize).fill(null).map(() => Array(fluidSize).fill(0));
+
+            for (let y = 1; y < fluidSize - 1; y++) {
+                for (let x = 1; x < fluidSize - 1; x++) {
+                    // Diffusion
+                    newDensity[y][x] = fluidDensity[y][x] * 0.99 +
+                        (fluidDensity[y-1][x] + fluidDensity[y+1][x] +
+                         fluidDensity[y][x-1] + fluidDensity[y][x+1]) * 0.002;
+
+                    newVx[y][x] = fluidVx[y][x] * 0.98;
+                    newVy[y][x] = fluidVy[y][x] * 0.98;
+
+                    // Advection
+                    const srcX = x - fluidVx[y][x] * 2;
+                    const srcY = y - fluidVy[y][x] * 2;
+                    if (srcX >= 0 && srcX < fluidSize - 1 && srcY >= 0 && srcY < fluidSize - 1) {
+                        const ix = Math.floor(srcX);
+                        const iy = Math.floor(srcY);
+                        newDensity[y][x] += fluidDensity[iy][ix] * 0.1;
+                    }
+                }
+            }
+
+            for (let y = 0; y < fluidSize; y++) {
+                for (let x = 0; x < fluidSize; x++) {
+                    fluidDensity[y][x] = Math.max(0, Math.min(1, newDensity[y][x]));
+                    fluidVx[y][x] = newVx[y][x];
+                    fluidVy[y][x] = newVy[y][x];
+                }
+            }
+        }
+
+        let lastFluidStep = 0;
+        function drawFluid() {
+            const canvas = canvases.fluid;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now();
+
+            if (time - lastFluidStep > 30) {
+                if (Math.random() < 0.3) addFluidSource();
+                stepFluid();
+                lastFluidStep = time;
+            }
+
+            ctx.fillStyle = '#0a0a0f';
+            ctx.fillRect(0, 0, w, h);
+
+            const cellW = w / fluidSize;
+            const cellH = h / fluidSize;
+
+            // Draw fluid field
+            for (let y = 0; y < fluidSize; y++) {
+                for (let x = 0; x < fluidSize; x++) {
+                    const d = fluidDensity[y][x];
+                    if (d > 0.01) {
+                        const gradient = ctx.createRadialGradient(
+                            x * cellW + cellW / 2, y * cellH + cellH / 2, 0,
+                            x * cellW + cellW / 2, y * cellH + cellH / 2, cellW
+                        );
+                        gradient.addColorStop(0, `rgba(59, 130, 246, ${d})`);
+                        gradient.addColorStop(1, 'transparent');
+                        ctx.fillStyle = gradient;
+                        ctx.fillRect(x * cellW - cellW / 2, y * cellH - cellH / 2, cellW * 2, cellH * 2);
+                    }
+                }
+            }
+
+            // Velocity vectors
+            ctx.strokeStyle = 'rgba(147, 197, 253, 0.3)';
+            ctx.lineWidth = 1;
+            for (let y = 0; y < fluidSize; y += 2) {
+                for (let x = 0; x < fluidSize; x += 2) {
+                    const vx = fluidVx[y][x];
+                    const vy = fluidVy[y][x];
+                    if (Math.abs(vx) > 0.01 || Math.abs(vy) > 0.01) {
+                        const px = x * cellW + cellW / 2;
+                        const py = y * cellH + cellH / 2;
+                        ctx.beginPath();
+                        ctx.moveTo(px, py);
+                        ctx.lineTo(px + vx * 30, py + vy * 30);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Grains
+            for (let i = 0; i < 20; i++) {
+                const gx = ((time / 1000 * 0.3 + i * 0.05) % 1);
+                const gy = 0.3 + Math.sin(time / 300 + i * 0.5) * 0.2;
+                ctx.fillStyle = '#93c5fd';
+                ctx.beginPath();
+                ctx.arc(gx * w, gy * h, 5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // ANIMATION LOOP
+        // ═══════════════════════════════════════════════════════════════
+        function animate() {
+            drawHero();
+            drawResonant();
+            drawHarmonic();
+            drawModal();
+            drawGravity();
+            drawMembrane();
+            drawFluid();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
