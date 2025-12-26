@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EigenLab Instruments - Showcase</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         * {
             margin: 0;
@@ -657,67 +658,123 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         TAMBIÉN EN LA WEB
+         TAMBIÉN EN LA WEB - Sección épica
          ═══════════════════════════════════════════════════════════════ -->
-    <section class="py-20 px-8 border-t border-gray-900" style="background: linear-gradient(180deg, #030712 0%, #0f172a 100%);">
-        <div class="max-w-4xl mx-auto text-center">
-            <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-4">También en la web</h3>
-            <h2 class="text-3xl font-light mb-4 serif">
-                Síntesis física en el <span style="color: var(--purple);">navegador</span>
-            </h2>
-            <p class="text-gray-500 mb-12 max-w-2xl mx-auto">
-                Los mismos algoritmos, accesibles sin instalación. Rust/WASM y JavaScript puro
-                para explorar Karplus-Strong, atractores caóticos y teoría Neo-Riemanniana.
-            </p>
+    <section class="min-h-screen relative overflow-hidden" style="background: linear-gradient(180deg, #030712 0%, #0a0a1a 50%, #0f0a1a 100%);">
+        <!-- Background canvas -->
+        <canvas id="canvas-web-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.3;"></canvas>
 
-            <div class="grid md:grid-cols-3 gap-6 text-left">
+        <div class="relative z-10 py-24 px-8">
+            <!-- Header -->
+            <div class="text-center mb-20">
+                <div class="inline-block px-4 py-2 border border-pink-500/30 rounded-full mb-6">
+                    <span class="text-pink-400 text-sm tracking-widest uppercase">Sin instalación</span>
+                </div>
+                <h2 class="text-5xl md:text-6xl font-light mb-6 serif">
+                    También en la <span style="background: linear-gradient(135deg, #ec4899, #a855f7, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">web</span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                    Los mismos algoritmos de síntesis física, ejecutándose directamente en tu navegador.
+                    Rust compilado a WebAssembly. JavaScript puro. Cero dependencias.
+                </p>
+            </div>
+
+            <!-- Web Synths Grid -->
+            <div class="max-w-6xl mx-auto grid lg:grid-cols-3 gap-8">
+
                 <!-- Sympathetic 12 -->
                 <a href="../EigenLab/Physics/Physics Sound Lab/generativos/sympathetic-12/web/index.html"
-                   class="block p-6 bg-gray-900/50 rounded-xl border border-pink-500/20 hover:border-pink-500/50 transition group">
-                    <div class="text-pink-400 text-2xl mb-3">◈</div>
-                    <h4 class="text-lg font-medium mb-2 group-hover:text-pink-400 transition">Sympathetic 12</h4>
-                    <p class="text-gray-500 text-sm mb-3">
-                        12 cuerdas Karplus-Strong con resonancia simpática 12×12. Rust/WASM, 58KB.
-                    </p>
-                    <div class="flex gap-2">
-                        <span class="text-xs px-2 py-1 bg-pink-500/10 text-pink-400 rounded">Rust</span>
-                        <span class="text-xs px-2 py-1 bg-pink-500/10 text-pink-400 rounded">WASM</span>
+                   class="group block relative bg-gradient-to-br from-pink-950/40 to-purple-950/40 rounded-3xl overflow-hidden border border-pink-500/20 hover:border-pink-500/50 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-pink-500/10">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10"></div>
+                    <canvas id="canvas-sympathetic" class="w-full h-48"></canvas>
+                    <div class="relative z-20 p-6 -mt-8">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="text-3xl">◈</span>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white group-hover:text-pink-400 transition">Sympathetic 12</h3>
+                                <p class="text-pink-400/60 text-sm">Rust/WASM · 58KB</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                            12 cuerdas Karplus-Strong con matriz de resonancia simpática 12×12.
+                            Cada cuerda hace vibrar a las demás según sus relaciones interválicas.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex gap-2">
+                                <span class="text-xs px-3 py-1 bg-pink-500/20 text-pink-300 rounded-full">Karplus-Strong</span>
+                                <span class="text-xs px-3 py-1 bg-pink-500/20 text-pink-300 rounded-full">FDN Reverb</span>
+                            </div>
+                            <span class="text-pink-400 group-hover:translate-x-1 transition-transform">→</span>
+                        </div>
                     </div>
                 </a>
 
                 <!-- Tonnetz Atractor -->
                 <a href="../EigenLab/Physics/Physics Sound Lab/generativos/tonnetz-atractor/index.html"
-                   class="block p-6 bg-gray-900/50 rounded-xl border border-purple-500/20 hover:border-purple-500/50 transition group">
-                    <div class="text-purple-400 text-2xl mb-3">◎</div>
-                    <h4 class="text-lg font-medium mb-2 group-hover:text-purple-400 transition">Tonnetz Atractor</h4>
-                    <p class="text-gray-500 text-sm mb-3">
-                        Partícula caótica en espacio Neo-Riemanniano. Acordes emergentes del caos.
-                    </p>
-                    <div class="flex gap-2">
-                        <span class="text-xs px-2 py-1 bg-purple-500/10 text-purple-400 rounded">Chaos</span>
-                        <span class="text-xs px-2 py-1 bg-purple-500/10 text-purple-400 rounded">Neo-Riemann</span>
+                   class="group block relative bg-gradient-to-br from-purple-950/40 to-indigo-950/40 rounded-3xl overflow-hidden border border-purple-500/20 hover:border-purple-500/50 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-purple-500/10">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10"></div>
+                    <canvas id="canvas-tonnetz" class="w-full h-48"></canvas>
+                    <div class="relative z-20 p-6 -mt-8">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="text-3xl">◎</span>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white group-hover:text-purple-400 transition">Tonnetz Atractor</h3>
+                                <p class="text-purple-400/60 text-sm">Canvas 2D · Web Audio</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                            Una partícula magnética orbita un espacio armónico Neo-Riemanniano.
+                            El caos determinista genera progresiones de acordes impredecibles pero musicales.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex gap-2">
+                                <span class="text-xs px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full">Neo-Riemann</span>
+                                <span class="text-xs px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full">Chaos</span>
+                            </div>
+                            <span class="text-purple-400 group-hover:translate-x-1 transition-transform">→</span>
+                        </div>
                     </div>
                 </a>
 
                 <!-- Cadencia Orbital -->
                 <a href="../EigenLab/Physics/Physics Sound Lab/generativos/cadencia-orbital/cadencia-orbital.html"
-                   class="block p-6 bg-gray-900/50 rounded-xl border border-cyan-500/20 hover:border-cyan-500/50 transition group">
-                    <div class="text-cyan-400 text-2xl mb-3">◉</div>
-                    <h4 class="text-lg font-medium mb-2 group-hover:text-cyan-400 transition">Cadencia Orbital</h4>
-                    <p class="text-gray-500 text-sm mb-3">
-                        Órbitas gravitacionales generan progresiones armónicas. RK4 + teoría funcional.
-                    </p>
-                    <div class="flex gap-2">
-                        <span class="text-xs px-2 py-1 bg-cyan-500/10 text-cyan-400 rounded">RK4</span>
-                        <span class="text-xs px-2 py-1 bg-cyan-500/10 text-cyan-400 rounded">Harmony</span>
+                   class="group block relative bg-gradient-to-br from-cyan-950/40 to-blue-950/40 rounded-3xl overflow-hidden border border-cyan-500/20 hover:border-cyan-500/50 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-cyan-500/10">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10"></div>
+                    <canvas id="canvas-cadencia" class="w-full h-48"></canvas>
+                    <div class="relative z-20 p-6 -mt-8">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="text-3xl">◉</span>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white group-hover:text-cyan-400 transition">Cadencia Orbital</h3>
+                                <p class="text-cyan-400/60 text-sm">RK4 · Functional Harmony</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                            Partículas orbitan atractores que representan grados tonales.
+                            La gravedad genera progresiones armónicas: física orbital → cadencias musicales.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex gap-2">
+                                <span class="text-xs px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-full">RK4</span>
+                                <span class="text-xs px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-full">T-S-D</span>
+                            </div>
+                            <span class="text-cyan-400 group-hover:translate-x-1 transition-transform">→</span>
+                        </div>
                     </div>
                 </a>
             </div>
 
-            <a href="../EigenLab/Physics/Physics Sound Lab/generativos/index.html"
-               class="inline-block mt-10 px-8 py-3 border border-purple-500/30 text-purple-400 rounded-lg hover:bg-purple-500/10 transition">
-                Ver todos los generativos web →
-            </a>
+            <!-- CTA -->
+            <div class="text-center mt-16">
+                <a href="../EigenLab/Physics/Physics Sound Lab/generativos/index.html"
+                   class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-pink-600 to-purple-600 text-white rounded-xl font-medium hover:from-pink-500 hover:to-purple-500 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-purple-500/20">
+                    <span>Explorar todos los generativos web</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </a>
+                <p class="text-gray-600 text-sm mt-4">7+ experiencias generativas · Física + Teoría Musical</p>
+            </div>
         </div>
     </section>
 
@@ -1466,6 +1523,325 @@
         }
 
         // ═══════════════════════════════════════════════════════════════
+        // WEB SECTION CANVASES
+        // ═══════════════════════════════════════════════════════════════
+
+        const webCanvases = {
+            bg: document.getElementById('canvas-web-bg'),
+            sympathetic: document.getElementById('canvas-sympathetic'),
+            tonnetz: document.getElementById('canvas-tonnetz'),
+            cadencia: document.getElementById('canvas-cadencia')
+        };
+
+        function resizeWebCanvases() {
+            Object.values(webCanvases).forEach(canvas => {
+                if (canvas) {
+                    canvas.width = canvas.offsetWidth * 2;
+                    canvas.height = canvas.offsetHeight * 2;
+                }
+            });
+        }
+        resizeWebCanvases();
+        window.addEventListener('resize', resizeWebCanvases);
+
+        // ─────────────────────────────────────────────────────────────────
+        // Web Background - Flowing particles
+        // ─────────────────────────────────────────────────────────────────
+        const webBgParticles = [];
+        for (let i = 0; i < 80; i++) {
+            webBgParticles.push({
+                x: Math.random(),
+                y: Math.random(),
+                size: Math.random() * 2 + 0.5,
+                speedX: (Math.random() - 0.3) * 0.001,
+                speedY: (Math.random() - 0.5) * 0.0005,
+                hue: 280 + Math.random() * 60
+            });
+        }
+
+        function drawWebBg() {
+            const canvas = webCanvases.bg;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+
+            ctx.fillStyle = 'rgba(10, 10, 26, 0.3)';
+            ctx.fillRect(0, 0, w, h);
+
+            webBgParticles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+                if (p.x > 1) { p.x = 0; p.y = Math.random(); }
+                if (p.x < 0) p.x = 1;
+                if (p.y < 0 || p.y > 1) p.y = Math.random();
+
+                ctx.fillStyle = `hsla(${p.hue}, 70%, 60%, 0.4)`;
+                ctx.beginPath();
+                ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Connecting lines
+            ctx.strokeStyle = 'rgba(236, 72, 153, 0.05)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < webBgParticles.length; i++) {
+                for (let j = i + 1; j < webBgParticles.length; j++) {
+                    const dx = webBgParticles[i].x - webBgParticles[j].x;
+                    const dy = webBgParticles[i].y - webBgParticles[j].y;
+                    if (Math.sqrt(dx * dx + dy * dy) < 0.08) {
+                        ctx.beginPath();
+                        ctx.moveTo(webBgParticles[i].x * w, webBgParticles[i].y * h);
+                        ctx.lineTo(webBgParticles[j].x * w, webBgParticles[j].y * h);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // Sympathetic 12 - 12 vibrating strings
+        // ─────────────────────────────────────────────────────────────────
+        function drawSympathetic() {
+            const canvas = webCanvases.sympathetic;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now() / 1000;
+
+            ctx.fillStyle = 'rgba(15, 5, 20, 0.95)';
+            ctx.fillRect(0, 0, w, h);
+
+            const stringCount = 12;
+            const gap = w / (stringCount + 1);
+
+            for (let i = 0; i < stringCount; i++) {
+                const x = gap * (i + 1);
+                const freq = 1 + i * 0.3;
+                const phase = i * 0.4;
+                const amplitude = 8 + Math.sin(time * 2 + i) * 4;
+                const resonance = Math.sin(time * 0.5 + i * 0.7) * 0.5 + 0.5;
+
+                // String glow
+                const gradient = ctx.createLinearGradient(x - 20, 0, x + 20, 0);
+                gradient.addColorStop(0, 'transparent');
+                gradient.addColorStop(0.5, `rgba(236, 72, 153, ${0.1 + resonance * 0.2})`);
+                gradient.addColorStop(1, 'transparent');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(x - 20, 0, 40, h);
+
+                // String vibration
+                ctx.strokeStyle = `rgba(236, 72, 153, ${0.5 + resonance * 0.5})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                for (let y = 0; y < h; y += 2) {
+                    const yNorm = y / h;
+                    const envelope = Math.sin(yNorm * Math.PI);
+                    const wave = Math.sin(yNorm * Math.PI * 3 + time * freq + phase) * amplitude * envelope;
+                    if (y === 0) ctx.moveTo(x + wave, y);
+                    else ctx.lineTo(x + wave, y);
+                }
+                ctx.stroke();
+
+                // Top anchor
+                ctx.fillStyle = '#ec4899';
+                ctx.beginPath();
+                ctx.arc(x, 10, 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // Tonnetz Atractor - Hexagonal grid with orbiting particle
+        // ─────────────────────────────────────────────────────────────────
+        function drawTonnetz() {
+            const canvas = webCanvases.tonnetz;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now() / 1000;
+
+            ctx.fillStyle = 'rgba(10, 5, 20, 0.95)';
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w / 2, cy = h / 2;
+            const hexSize = Math.min(w, h) * 0.08;
+
+            // Draw hexagonal grid
+            const cols = 5, rows = 3;
+            const hexWidth = hexSize * 1.5;
+            const hexHeight = hexSize * Math.sqrt(3);
+
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    const offsetX = (row % 2) * hexWidth * 0.5;
+                    const hx = cx + (col - cols / 2) * hexWidth + offsetX;
+                    const hy = cy + (row - rows / 2) * hexHeight * 0.75;
+
+                    const dist = Math.sqrt((hx - cx) ** 2 + (hy - cy) ** 2);
+                    const pulse = Math.sin(time * 2 - dist * 0.01) * 0.3 + 0.7;
+
+                    // Hexagon
+                    ctx.strokeStyle = `rgba(168, 85, 247, ${0.2 * pulse})`;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    for (let i = 0; i < 6; i++) {
+                        const angle = (i / 6) * Math.PI * 2 - Math.PI / 6;
+                        const px = hx + Math.cos(angle) * hexSize * 0.4;
+                        const py = hy + Math.sin(angle) * hexSize * 0.4;
+                        if (i === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.closePath();
+                    ctx.stroke();
+
+                    // Node
+                    ctx.fillStyle = `rgba(168, 85, 247, ${0.3 + pulse * 0.3})`;
+                    ctx.beginPath();
+                    ctx.arc(hx, hy, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // Orbiting chaotic particle
+            const orbitR = Math.min(w, h) * 0.25;
+            const chaos = Math.sin(time * 1.3) * Math.cos(time * 0.7);
+            const px = cx + Math.cos(time * 0.8) * orbitR * (0.5 + chaos * 0.5);
+            const py = cy + Math.sin(time * 1.1) * orbitR * 0.6;
+
+            // Particle trail
+            ctx.strokeStyle = 'rgba(168, 85, 247, 0.3)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let t = 0; t < 20; t++) {
+                const tt = time - t * 0.05;
+                const tc = Math.sin(tt * 1.3) * Math.cos(tt * 0.7);
+                const tx = cx + Math.cos(tt * 0.8) * orbitR * (0.5 + tc * 0.5);
+                const ty = cy + Math.sin(tt * 1.1) * orbitR * 0.6;
+                if (t === 0) ctx.moveTo(tx, ty);
+                else ctx.lineTo(tx, ty);
+            }
+            ctx.stroke();
+
+            // Particle
+            const gradient = ctx.createRadialGradient(px, py, 0, px, py, 20);
+            gradient.addColorStop(0, '#a855f7');
+            gradient.addColorStop(0.5, 'rgba(168, 85, 247, 0.3)');
+            gradient.addColorStop(1, 'transparent');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(px, py, 20, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(px, py, 5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // Cadencia Orbital - Multiple attractors with orbiting particles
+        // ─────────────────────────────────────────────────────────────────
+        const cadenciaAttractors = [
+            { x: 0.3, y: 0.5, label: 'I', color: '#06b6d4' },
+            { x: 0.5, y: 0.3, label: 'IV', color: '#0ea5e9' },
+            { x: 0.7, y: 0.5, label: 'V', color: '#3b82f6' },
+            { x: 0.5, y: 0.7, label: 'vi', color: '#8b5cf6' }
+        ];
+
+        const cadenciaParticles = [];
+        for (let i = 0; i < 6; i++) {
+            cadenciaParticles.push({
+                x: 0.5 + (Math.random() - 0.5) * 0.3,
+                y: 0.5 + (Math.random() - 0.5) * 0.3,
+                vx: (Math.random() - 0.5) * 0.01,
+                vy: (Math.random() - 0.5) * 0.01,
+                trail: []
+            });
+        }
+
+        function drawCadencia() {
+            const canvas = webCanvases.cadencia;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now() / 1000;
+
+            ctx.fillStyle = 'rgba(5, 15, 20, 0.95)';
+            ctx.fillRect(0, 0, w, h);
+
+            // Update particles
+            cadenciaParticles.forEach(p => {
+                p.trail.push({ x: p.x, y: p.y });
+                if (p.trail.length > 25) p.trail.shift();
+
+                // Gravity from attractors
+                cadenciaAttractors.forEach(a => {
+                    const dx = a.x - p.x;
+                    const dy = a.y - p.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const force = 0.00003 / (dist * dist + 0.01);
+                    p.vx += (dx / dist) * force;
+                    p.vy += (dy / dist) * force;
+                });
+
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.995;
+                p.vy *= 0.995;
+
+                // Bounds
+                if (p.x < 0.1 || p.x > 0.9 || p.y < 0.1 || p.y > 0.9) {
+                    p.x = 0.5 + (Math.random() - 0.5) * 0.2;
+                    p.y = 0.5 + (Math.random() - 0.5) * 0.2;
+                    p.vx = (Math.random() - 0.5) * 0.01;
+                    p.vy = (Math.random() - 0.5) * 0.01;
+                    p.trail = [];
+                }
+            });
+
+            // Draw attractors
+            cadenciaAttractors.forEach(a => {
+                const pulse = Math.sin(time * 2 + a.x * 10) * 0.2 + 0.8;
+
+                // Glow
+                const gradient = ctx.createRadialGradient(a.x * w, a.y * h, 0, a.x * w, a.y * h, 30);
+                gradient.addColorStop(0, a.color);
+                gradient.addColorStop(0.5, `${a.color}40`);
+                gradient.addColorStop(1, 'transparent');
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(a.x * w, a.y * h, 30 * pulse, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Core
+                ctx.fillStyle = a.color;
+                ctx.beginPath();
+                ctx.arc(a.x * w, a.y * h, 8, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Draw particle trails
+            cadenciaParticles.forEach(p => {
+                if (p.trail.length > 1) {
+                    ctx.strokeStyle = 'rgba(6, 182, 212, 0.4)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    p.trail.forEach((t, i) => {
+                        if (i === 0) ctx.moveTo(t.x * w, t.y * h);
+                        else ctx.lineTo(t.x * w, t.y * h);
+                    });
+                    ctx.stroke();
+                }
+
+                // Particle
+                ctx.fillStyle = '#fff';
+                ctx.beginPath();
+                ctx.arc(p.x * w, p.y * h, 4, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════════════
         // ANIMATION LOOP
         // ═══════════════════════════════════════════════════════════════
         function animate() {
@@ -1476,6 +1852,10 @@
             drawGravity();
             drawMembrane();
             drawFluid();
+            drawWebBg();
+            drawSympathetic();
+            drawTonnetz();
+            drawCadencia();
             requestAnimationFrame(animate);
         }
 
