@@ -1,0 +1,16 @@
+{
+    "name": "Tibetan Gong",
+    "author": "EigenLab",
+    "description": "Deep, resonant gong with complex inharmonic spectrum and long sustain",
+    "parameters": {
+        "decay": 8.0,
+        "brightness": 0.4,
+        "inharmonicity": 0.3,
+        "coupling": 0.6,
+        "attack": 0.3,
+        "material": 1,
+        "mix": 0.9,
+        "volume": -6,
+        "reverb": 0.5
+    }
+}

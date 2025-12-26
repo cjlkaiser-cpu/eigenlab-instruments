@@ -1,0 +1,44 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="drumGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#fdba74"/>
+      <stop offset="100%" style="stop-color:#f97316"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <circle cx="256" cy="256" r="240" fill="#1a1a25" stroke="#f97316" stroke-width="3"/>
+
+  <!-- Membrane surface -->
+  <ellipse cx="256" cy="256" rx="200" ry="200" fill="url(#drumGrad)" opacity="0.3"/>
+
+  <!-- Vibration rings (Bessel patterns) -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#f97316" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="256" cy="256" r="140" fill="none" stroke="#f97316" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="256" cy="256" r="100" fill="none" stroke="#f97316" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="256" cy="256" r="60" fill="none" stroke="#f97316" stroke-width="1.5" opacity="0.8"/>
+
+  <!-- Nodal lines (m=2 mode) -->
+  <line x1="100" y1="256" x2="412" y2="256" stroke="#f97316" stroke-width="1" opacity="0.4"/>
+  <line x1="256" y1="100" x2="256" y2="412" stroke="#f97316" stroke-width="1" opacity="0.4"/>
+
+  <!-- Center strike point -->
+  <circle cx="256" cy="256" r="25" fill="#ea580c" filter="url(#glow)"/>
+  <circle cx="256" cy="256" r="15" fill="#fdba74"/>
+  <ellipse cx="250" cy="250" rx="5" ry="3" fill="white" opacity="0.5"/>
+
+  <!-- Impact ripples -->
+  <circle cx="256" cy="256" r="50" fill="none" stroke="#fdba74" stroke-width="2" opacity="0.6" stroke-dasharray="8,4"/>
+  <circle cx="256" cy="256" r="80" fill="none" stroke="#fdba74" stroke-width="1.5" opacity="0.4" stroke-dasharray="8,4"/>
+
+  <!-- Mallet hint -->
+  <line x1="350" y1="120" x2="280" y2="200" stroke="#fdba74" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="350" cy="120" r="15" fill="#fdba74" opacity="0.8"/>
+</svg>

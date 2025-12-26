@@ -1,0 +1,16 @@
+{
+    "name": "Metal Marimba",
+    "author": "EigenLab",
+    "description": "Bright, percussive metallic bar with short decay and clear pitch",
+    "parameters": {
+        "decay": 1.5,
+        "brightness": 0.8,
+        "inharmonicity": 0.02,
+        "coupling": 0.1,
+        "attack": 0.7,
+        "material": 2,
+        "mix": 0.75,
+        "volume": -12,
+        "reverb": 0.25
+    }
+}

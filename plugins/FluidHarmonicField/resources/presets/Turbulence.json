@@ -1,0 +1,16 @@
+{
+    "name": "Turbulence",
+    "author": "EigenLab",
+    "parameters": {
+        "viscosity": 0.02,
+        "diffusion": 0.01,
+        "turbulence": 0.8,
+        "grainSize": 50,
+        "grainDensity": 48,
+        "pitchRange": 3.0,
+        "baseNote": 60,
+        "spread": 1.0,
+        "reverb": 0.4,
+        "volume": -12
+    }
+}

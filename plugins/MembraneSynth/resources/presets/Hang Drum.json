@@ -1,0 +1,13 @@
+{
+    "name": "Hang Drum",
+    "author": "EigenLab",
+    "parameters": {
+        "tension": 2.0,
+        "radius": 0.4,
+        "damping": 0.15,
+        "stiffness": 0.2,
+        "material": 1,
+        "reverb": 0.5,
+        "volume": -6
+    }
+}

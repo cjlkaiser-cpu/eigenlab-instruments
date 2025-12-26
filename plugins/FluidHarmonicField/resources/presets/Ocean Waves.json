@@ -1,0 +1,16 @@
+{
+    "name": "Ocean Waves",
+    "author": "EigenLab",
+    "parameters": {
+        "viscosity": 0.15,
+        "diffusion": 0.1,
+        "turbulence": 0.2,
+        "grainSize": 200,
+        "grainDensity": 12,
+        "pitchRange": 1.5,
+        "baseNote": 48,
+        "spread": 0.9,
+        "reverb": 0.7,
+        "volume": -9
+    }
+}

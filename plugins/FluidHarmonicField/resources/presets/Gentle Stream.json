@@ -1,0 +1,16 @@
+{
+    "name": "Gentle Stream",
+    "author": "EigenLab",
+    "parameters": {
+        "viscosity": 0.3,
+        "diffusion": 0.2,
+        "turbulence": 0.1,
+        "grainSize": 300,
+        "grainDensity": 8,
+        "pitchRange": 1.0,
+        "baseNote": 67,
+        "spread": 0.5,
+        "reverb": 0.6,
+        "volume": -6
+    }
+}

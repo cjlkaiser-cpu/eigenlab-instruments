@@ -40,6 +40,13 @@ eigenlab-instruments/
 - **Groove**: `src/groove/GrooveClock.h`
 - **Harmony**: `src/harmony/ModalMixer.h`, `PatternAge.h`, `ModulationZones.h`
 
+### ModalPercussion
+- **Estado**: Pending (ver AUTOMATE_MODAL_PERCUSSION.md)
+- **Concepto**: Síntesis modal para percusión metálica (campanas, gongs, marimbas)
+- **Core**: `src/core/ModalBank.h`, `Mode.h`, `Exciter.h`
+- **Algoritmo**: y(t) = Σ Aₙ·sin(ωₙt)·e^(-dₙt) con 32 modos
+- **Color**: Amber (#f59e0b)
+
 ## Build
 
 ```bash

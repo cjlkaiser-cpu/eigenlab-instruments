@@ -27,10 +27,19 @@ add_subdirectory(plugins/ResonantGraphSynth)
 # HarmonicGrooveEngine - Cellular automata polyrhythmic sequencer
 add_subdirectory(plugins/HarmonicGrooveEngine)
 
+# ModalPercussion - Modal synthesis for metallic percussion
+add_subdirectory(plugins/ModalPercussion)
+
+# GravityWell - Orbital particle synth with Karplus-Strong
+add_subdirectory(plugins/GravityWell)
+
+# MembraneSynth - Bessel membrane physics synthesis
+add_subdirectory(plugins/MembraneSynth)
+
+# FluidHarmonicField - Navier-Stokes fluid simulation with granular synthesis
+add_subdirectory(plugins/FluidHarmonicField)
+
 # ─────────────────────────────────────────────────────────────
 # Future plugins (uncomment when ready)
 # ─────────────────────────────────────────────────────────────
-# add_subdirectory(plugins/GravityWell)
-# add_subdirectory(plugins/MembraneSynth)
-# add_subdirectory(plugins/FluidHarmonicField)
 # add_subdirectory(plugins/PendulumChoir)

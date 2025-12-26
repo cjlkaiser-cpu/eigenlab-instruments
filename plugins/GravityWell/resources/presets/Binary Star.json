@@ -1,0 +1,17 @@
+{
+    "name": "Binary Star",
+    "author": "EigenLab",
+    "parameters": {
+        "gravity": 2.5,
+        "damping": 0.02,
+        "particles": 2,
+        "scale": 1,
+        "root": 7,
+        "octave": 3,
+        "brightness": 0.4,
+        "decay": 5.0,
+        "reverb": 0.7,
+        "delay": 0.5,
+        "volume": -6
+    }
+}

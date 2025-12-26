@@ -1,0 +1,17 @@
+{
+    "name": "Chaos Orbit",
+    "author": "EigenLab",
+    "parameters": {
+        "gravity": 5.0,
+        "damping": 0.001,
+        "particles": 8,
+        "scale": 10,
+        "root": 0,
+        "octave": 4,
+        "brightness": 0.8,
+        "decay": 1.0,
+        "reverb": 0.3,
+        "delay": 0.6,
+        "volume": -12
+    }
+}

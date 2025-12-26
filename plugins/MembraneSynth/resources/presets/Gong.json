@@ -1,0 +1,13 @@
+{
+    "name": "Gong",
+    "author": "EigenLab",
+    "parameters": {
+        "tension": 0.5,
+        "radius": 1.5,
+        "damping": 0.05,
+        "stiffness": 0.4,
+        "material": 1,
+        "reverb": 0.7,
+        "volume": -3
+    }
+}

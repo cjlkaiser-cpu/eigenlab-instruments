@@ -1,0 +1,16 @@
+{
+    "name": "Tubular Bell",
+    "author": "EigenLab",
+    "description": "Classic tubular bell sound with long decay and bright harmonics",
+    "parameters": {
+        "decay": 4.0,
+        "brightness": 0.7,
+        "inharmonicity": 0.05,
+        "coupling": 0.2,
+        "attack": 0.6,
+        "material": 0,
+        "mix": 0.85,
+        "volume": -9,
+        "reverb": 0.4
+    }
+}

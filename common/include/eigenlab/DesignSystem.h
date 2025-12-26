@@ -1,6 +1,7 @@
 #pragma once
 
-#include <JuceHeader.h>
+#include <juce_gui_basics/juce_gui_basics.h>
+#include <juce_graphics/juce_graphics.h>
 
 namespace eigenlab {
 
@@ -33,6 +34,7 @@ namespace colors {
     inline const juce::Colour accentMembrane  {0xfff97316};  // Orange (membrane-synth)
     inline const juce::Colour accentFluid     {0xff3b82f6};  // Blue (fluid-harmonic)
     inline const juce::Colour accentPendulum  {0xffef4444};  // Red (pendulum-choir)
+    inline const juce::Colour accentModal     {0xfff59e0b};  // Amber (modal-percussion)
 
     // Functional
     inline const juce::Colour success {0xff22c55e};
