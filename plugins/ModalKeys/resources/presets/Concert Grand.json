@@ -1,0 +1,13 @@
+{
+    "name": "Concert Grand",
+    "author": "EigenLab",
+    "description": "Steinway-like concert grand piano with natural inharmonicity",
+    "parameters": {
+        "num_bands": 8,
+        "inharmonicity": 1.0,
+        "hardness": 0.5,
+        "damping": 0.998,
+        "brightness": 0.7,
+        "volume": 0.8
+    }
+}

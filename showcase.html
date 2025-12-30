@@ -274,6 +274,7 @@
         .section-resonant { --accent: var(--purple); --accent-rgb: 168, 85, 247; }
         .section-harmonic { --accent: var(--lime); --accent-rgb: 163, 230, 53; }
         .section-modal { --accent: var(--amber); --accent-rgb: 245, 158, 11; }
+        .section-modalkeys { --accent: #8b5cf6; --accent-rgb: 139, 92, 246; }
         .section-gravity { --accent: var(--cyan); --accent-rgb: 6, 182, 212; }
         .section-membrane { --accent: var(--orange); --accent-rgb: 249, 115, 22; }
         .section-fluid { --accent: var(--blue); --accent-rgb: 59, 130, 246; }
@@ -390,9 +391,10 @@
         <div class="nav-dot" data-label="Resonant Graph" onclick="scrollToSection(1)"></div>
         <div class="nav-dot" data-label="Harmonic Groove" onclick="scrollToSection(2)"></div>
         <div class="nav-dot" data-label="Modal Percussion" onclick="scrollToSection(3)"></div>
-        <div class="nav-dot" data-label="GravityWell" onclick="scrollToSection(4)"></div>
-        <div class="nav-dot" data-label="MembraneSynth" onclick="scrollToSection(5)"></div>
-        <div class="nav-dot" data-label="FluidHarmonic" onclick="scrollToSection(6)"></div>
+        <div class="nav-dot" data-label="Modal Keys" onclick="scrollToSection(4)"></div>
+        <div class="nav-dot" data-label="GravityWell" onclick="scrollToSection(5)"></div>
+        <div class="nav-dot" data-label="MembraneSynth" onclick="scrollToSection(6)"></div>
+        <div class="nav-dot" data-label="FluidHarmonic" onclick="scrollToSection(7)"></div>
     </nav>
 
     <!-- ═══════════════════════════════════════════════════════════════
@@ -405,7 +407,7 @@
                 Donde la <span>física</span><br>se convierte en música
             </h1>
             <p class="hero-subtitle">
-                6 sintetizadores de modelado físico. Cada algoritmo, una ventana al universo.
+                7 sintetizadores de modelado físico. Cada algoritmo, una ventana al universo.
             </p>
             <p class="hero-tagline">
                 <span class="mono">C++17</span> · <span class="mono">JUCE</span> · <span class="mono">VST3</span> · <span class="mono">AU</span>
@@ -424,7 +426,7 @@
             <canvas id="canvas-resonant"></canvas>
         </div>
         <div class="plugin-content">
-            <div class="plugin-number">01 / 06</div>
+            <div class="plugin-number">01 / 07</div>
             <h2 class="plugin-name serif">Resonant<br>Graph Synth</h2>
             <p class="plugin-tagline">Cuerdas que resuenan en constelación</p>
 
@@ -464,7 +466,7 @@
             <canvas id="canvas-harmonic"></canvas>
         </div>
         <div class="plugin-content">
-            <div class="plugin-number">02 / 06</div>
+            <div class="plugin-number">02 / 07</div>
             <h2 class="plugin-name serif">Harmonic<br>Groove Engine</h2>
             <p class="plugin-tagline">Vida artificial que hace música</p>
 
@@ -504,7 +506,7 @@
             <canvas id="canvas-modal"></canvas>
         </div>
         <div class="plugin-content">
-            <div class="plugin-number">03 / 06</div>
+            <div class="plugin-number">03 / 07</div>
             <h2 class="plugin-name serif">Modal<br>Percussion</h2>
             <p class="plugin-tagline">El brillo del metal hecho ecuación</p>
 
@@ -537,14 +539,57 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         4. GRAVITY WELL
+         4. MODAL KEYS
          ═══════════════════════════════════════════════════════════════ -->
-    <section class="plugin-section section-gravity" id="section-4">
+    <section class="plugin-section section-modalkeys" id="section-4">
+        <div class="plugin-visual">
+            <canvas id="canvas-modalkeys"></canvas>
+        </div>
+        <div class="plugin-content">
+            <div class="plugin-number">04 / 07</div>
+            <h2 class="plugin-name serif">Modal<br>Keys</h2>
+            <p class="plugin-tagline">Resonadores que cantan como marimba</p>
+
+            <p class="plugin-description">
+                Resonadores de 2 polos recrean instrumentos de percusión tonal.
+                Marimba, vibráfono, piano eléctrico, celesta, campanas.
+                Cada nota activa múltiples modos con inharmonicidad controlable.
+            </p>
+
+            <div class="plugin-equation">
+                <div class="equation mono">y[n] = x[n] + 2r·cos(ω)·y[n-1] - r²·y[n-2]</div>
+                <p class="explanation">
+                    Un resonador de 2 polos define frecuencia y decay sin delay lines.
+                    El coeficiente <em>r</em> (derivado del T60) controla cuánto resuena;
+                    <em>ω</em> define el pitch. Múltiples resonadores con frecuencias
+                    inharmonicas f_n = n×f₁×√(1+B×n²) simulan cuerdas y barras reales.
+                </p>
+            </div>
+
+            <div class="plugin-story">
+                <h4>La historia detrás</h4>
+                <p>
+                    La síntesis modal representa cada modo de vibración como un resonador independiente.
+                    A diferencia de Karplus-Strong que simula cuerdas pulsadas, los resonadores de 2 polos
+                    capturan el sonido "struck" de barras y placas golpeadas. Es la física de la marimba,
+                    del vibráfono, de las campanas: donde la energía se distribuye en parciales
+                    que no son múltiplos enteros de la fundamental.
+                </p>
+            </div>
+
+            <a href="plugins/ModalKeys/" class="plugin-cta">Explorar →</a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         5. GRAVITY WELL
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="plugin-section section-gravity" id="section-5">
         <div class="plugin-visual">
             <canvas id="canvas-gravity"></canvas>
         </div>
         <div class="plugin-content">
-            <div class="plugin-number">04 / 06</div>
+            <div class="plugin-number">05 / 07</div>
             <h2 class="plugin-name serif">Gravity<br>Well</h2>
             <p class="plugin-tagline">Órbitas que cantan</p>
 
@@ -577,14 +622,14 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         5. MEMBRANE SYNTH
+         6. MEMBRANE SYNTH
          ═══════════════════════════════════════════════════════════════ -->
-    <section class="plugin-section section-membrane" id="section-5">
+    <section class="plugin-section section-membrane" id="section-6">
         <div class="plugin-visual">
             <canvas id="canvas-membrane"></canvas>
         </div>
         <div class="plugin-content">
-            <div class="plugin-number">05 / 06</div>
+            <div class="plugin-number">06 / 07</div>
             <h2 class="plugin-name serif">Membrane<br>Synth</h2>
             <p class="plugin-tagline">La física del parche vibrante</p>
 
@@ -617,14 +662,14 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         6. FLUID HARMONIC FIELD
+         7. FLUID HARMONIC FIELD
          ═══════════════════════════════════════════════════════════════ -->
-    <section class="plugin-section section-fluid" id="section-6">
+    <section class="plugin-section section-fluid" id="section-7">
         <div class="plugin-visual">
             <canvas id="canvas-fluid"></canvas>
         </div>
         <div class="plugin-content">
-            <div class="plugin-number">06 / 06</div>
+            <div class="plugin-number">07 / 07</div>
             <h2 class="plugin-name serif">Fluid<br>Harmonic Field</h2>
             <p class="plugin-tagline">Turbulencia que suena</p>
 
@@ -793,7 +838,7 @@
             <a href="file:///Users/carlos/Desktop/string-synthesis-algorithms.html">Algoritmos</a>
         </div>
         <p style="color: var(--text-dim); margin-top: 2rem; font-size: 0.8rem;">
-            Generado: 26 dic 2025 · C++17 · JUCE 7.x
+            Generado: 30 dic 2025 · C++17 · JUCE 7.x
         </p>
     </footer>
 
@@ -892,6 +937,7 @@
             resonant: document.getElementById('canvas-resonant'),
             harmonic: document.getElementById('canvas-harmonic'),
             modal: document.getElementById('canvas-modal'),
+            modalkeys: document.getElementById('canvas-modalkeys'),
             gravity: document.getElementById('canvas-gravity'),
             membrane: document.getElementById('canvas-membrane'),
             fluid: document.getElementById('canvas-fluid')
@@ -1214,6 +1260,109 @@
             ctx.beginPath();
             ctx.arc(cx, cy, 60, 0, Math.PI * 2);
             ctx.fill();
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // 3.5 MODAL KEYS - Resonadores como barras/teclas
+        // ─────────────────────────────────────────────────────────────────
+        function drawModalKeys() {
+            const canvas = canvases.modalkeys;
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const time = Date.now() / 1000;
+
+            ctx.fillStyle = '#0a0a0f';
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w / 2, cy = h / 2;
+            const keyCount = 12;
+            const keyWidth = w / (keyCount + 3);
+            const keyHeight = h * 0.7;
+
+            // Dibujar barras resonantes (como marimba)
+            for (let i = 0; i < keyCount; i++) {
+                const x = keyWidth * (i + 2);
+                const freq = 1 + i * 0.35;
+                const phase = i * 0.25;
+
+                // Decay que se reinicia cada 4 segundos
+                const cycleTime = (time + i * 0.3) % 4;
+                const decay = Math.exp(-cycleTime * 1.5);
+                const vibration = Math.sin(time * freq * 4 + phase) * decay;
+                const amplitude = 15 + Math.abs(vibration) * 12;
+
+                // Posiciones de la barra
+                const barTop = (h - keyHeight) / 2;
+                const barBottom = barTop + keyHeight;
+
+                // Glow de la barra
+                const glowIntensity = 0.1 + Math.abs(vibration) * 0.4;
+                const gradient = ctx.createLinearGradient(x - 30, 0, x + 30, 0);
+                gradient.addColorStop(0, 'transparent');
+                gradient.addColorStop(0.5, `rgba(139, 92, 246, ${glowIntensity})`);
+                gradient.addColorStop(1, 'transparent');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(x - 30, barTop, 60, keyHeight);
+
+                // Barra con vibración multimodal
+                ctx.strokeStyle = `rgba(139, 92, 246, ${0.4 + Math.abs(vibration) * 0.6})`;
+                ctx.lineWidth = 8;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                for (let y = barTop; y <= barBottom; y += 5) {
+                    const yNorm = (y - barTop) / keyHeight;
+                    // Modo 1 (fundamental)
+                    const mode1 = Math.sin(yNorm * Math.PI) * amplitude;
+                    // Modo 2 (segundo parcial, inarmónico)
+                    const mode2 = Math.sin(yNorm * Math.PI * 2.76) * amplitude * 0.25;
+                    // Modo 3 (tercer parcial)
+                    const mode3 = Math.sin(yNorm * Math.PI * 5.40) * amplitude * 0.1;
+                    const displacement = (mode1 + mode2 + mode3) * vibration;
+
+                    if (y === barTop) ctx.moveTo(x + displacement, y);
+                    else ctx.lineTo(x + displacement, y);
+                }
+                ctx.stroke();
+
+                // Puntos nodales (donde se sostiene la barra)
+                const nodePos1 = 0.224; // 22.4% desde cada extremo para modo fundamental
+                const nodePos2 = 0.776;
+
+                ctx.fillStyle = '#a78bfa';
+                ctx.beginPath();
+                ctx.arc(x, barTop + keyHeight * nodePos1, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(x, barTop + keyHeight * nodePos2, 6, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Indicador de nota activa (mallet)
+            const activeKey = Math.floor((time * 1.5) % keyCount);
+            const malletX = keyWidth * (activeKey + 2);
+            const malletY = h * 0.15;
+
+            // Mallet head
+            const gradient = ctx.createRadialGradient(malletX, malletY, 0, malletX, malletY, 20);
+            gradient.addColorStop(0, '#fff');
+            gradient.addColorStop(0.5, '#c4b5fd');
+            gradient.addColorStop(1, 'transparent');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(malletX, malletY, 20, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(malletX, malletY, 8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Label
+            ctx.font = '20px Inter';
+            ctx.fillStyle = 'rgba(139, 92, 246, 0.5)';
+            ctx.textAlign = 'center';
+            ctx.fillText('T60 = 4s', w * 0.85, h * 0.9);
         }
 
         // ─────────────────────────────────────────────────────────────────
@@ -1849,6 +1998,7 @@
             drawResonant();
             drawHarmonic();
             drawModal();
+            drawModalKeys();
             drawGravity();
             drawMembrane();
             drawFluid();

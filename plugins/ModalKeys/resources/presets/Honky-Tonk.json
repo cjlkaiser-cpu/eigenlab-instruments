@@ -1,0 +1,13 @@
+{
+    "name": "Honky-Tonk",
+    "author": "EigenLab",
+    "description": "Out-of-tune bar piano with exaggerated inharmonicity",
+    "parameters": {
+        "num_bands": 10,
+        "inharmonicity": 1.8,
+        "hardness": 0.8,
+        "damping": 0.994,
+        "brightness": 0.85,
+        "volume": 0.7
+    }
+}

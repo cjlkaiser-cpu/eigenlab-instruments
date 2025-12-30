@@ -1,0 +1,78 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fb7185"/>
+      <stop offset="100%" style="stop-color:#f43f5e"/>
+    </linearGradient>
+    <linearGradient id="darkRose" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#be123c"/>
+      <stop offset="100%" style="stop-color:#9f1239"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="#1a1a25" stroke="url(#roseGrad)" stroke-width="3"/>
+
+  <!-- Piano strings (vertical lines) -->
+  <g stroke="url(#roseGrad)" stroke-width="2" opacity="0.6">
+    <line x1="128" y1="80" x2="128" y2="432"/>
+    <line x1="192" y1="80" x2="192" y2="432"/>
+    <line x1="256" y1="80" x2="256" y2="432"/>
+    <line x1="320" y1="80" x2="320" y2="432"/>
+    <line x1="384" y1="80" x2="384" y2="432"/>
+  </g>
+
+  <!-- Inharmonic wave patterns on strings -->
+  <!-- String 1: Fundamental -->
+  <path d="M 128 200 Q 148 180 148 256 Q 148 332 128 312"
+        fill="none" stroke="url(#roseGrad)" stroke-width="2" opacity="0.8" filter="url(#glow)"/>
+
+  <!-- String 2: 2nd partial (slightly stretched) -->
+  <path d="M 192 160 Q 212 140 212 200 Q 212 260 192 240 Q 172 220 172 280 Q 172 340 192 320"
+        fill="none" stroke="url(#roseGrad)" stroke-width="2" opacity="0.7" filter="url(#glow)"/>
+
+  <!-- String 3: 3rd partial -->
+  <path d="M 256 140 Q 276 120 276 173 Q 276 206 256 186 Q 236 166 236 220 Q 236 273 256 253 Q 276 233 276 286 Q 276 340 256 320"
+        fill="none" stroke="url(#roseGrad)" stroke-width="2" opacity="0.6" filter="url(#glow)"/>
+
+  <!-- String 4: 4th partial -->
+  <path d="M 320 130 Q 340 110 340 155 Q 340 180 320 165 Q 300 150 300 195 Q 300 220 320 205 Q 340 190 340 235 Q 340 260 320 245 Q 300 230 300 275 Q 300 320 320 300"
+        fill="none" stroke="url(#roseGrad)" stroke-width="2" opacity="0.5" filter="url(#glow)"/>
+
+  <!-- String 5: 5th partial -->
+  <path d="M 384 120 Q 404 100 404 140 Q 404 160 384 148 Q 364 136 364 176 Q 364 196 384 184 Q 404 172 404 212 Q 404 232 384 220 Q 364 208 364 248 Q 364 268 384 256 Q 404 244 404 284 Q 404 324 384 304"
+        fill="none" stroke="url(#roseGrad)" stroke-width="2" opacity="0.4" filter="url(#glow)"/>
+
+  <!-- Bridge (horizontal bar) -->
+  <rect x="100" y="380" width="312" height="8" rx="4" fill="url(#darkRose)"/>
+
+  <!-- Hammer striking point -->
+  <circle cx="256" cy="420" r="25" fill="url(#darkRose)" filter="url(#glow)"/>
+  <circle cx="256" cy="420" r="18" fill="url(#roseGrad)"/>
+  <ellipse cx="250" cy="414" rx="6" ry="4" fill="white" opacity="0.4"/>
+
+  <!-- Frequency notation marks -->
+  <g fill="#fb7185" opacity="0.5" font-size="10" font-family="monospace">
+    <text x="118" y="70">f1</text>
+    <text x="182" y="70">2f1</text>
+    <text x="246" y="70">3f1</text>
+    <text x="310" y="70">4f1</text>
+    <text x="374" y="70">5f1</text>
+  </g>
+
+  <!-- Energy particles -->
+  <g fill="#fb7185" opacity="0.6">
+    <circle cx="140" cy="200" r="3"/>
+    <circle cx="200" cy="180" r="2"/>
+    <circle cx="270" cy="160" r="2.5"/>
+    <circle cx="330" cy="150" r="2"/>
+    <circle cx="390" cy="140" r="2"/>
+  </g>
+</svg>

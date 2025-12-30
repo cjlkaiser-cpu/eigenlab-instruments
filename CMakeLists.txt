@@ -39,6 +39,9 @@ add_subdirectory(plugins/MembraneSynth)
 # FluidHarmonicField - Navier-Stokes fluid simulation with granular synthesis
 add_subdirectory(plugins/FluidHarmonicField)
 
+# ModalKeys - Modal synthesis for struck/plucked instruments
+add_subdirectory(plugins/ModalKeys)
+
 # ─────────────────────────────────────────────────────────────
 # Future plugins (uncomment when ready)
 # ─────────────────────────────────────────────────────────────
